@@ -1,0 +1,2262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MA Language Proficiency Assessment</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0D1B2A;--navy-light:#1A2E45;--gold:#C9A84C;--gold-light:#E8C97A;
+  --cream:#F8F4EE;--cream-dark:#EDE8DF;--text:#1A1A2E;--muted:#5A6072;
+  --white:#fff;--danger:#C0392B;--success:#2A7A5A;
+  --border:rgba(201,168,76,0.25);--warn:#E67E22;--warn-bg:#FEF3E8;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);min-height:100vh;}
+.hidden{display:none!important;}
+
+/* HEADER */
+header{background:var(--navy);padding:.85rem 2rem;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--gold);position:sticky;top:0;z-index:100;}
+.logo{display:flex;align-items:center;gap:11px;}
+.logo-badge{width:40px;height:40px;border-radius:8px;background:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:700;font-size:16px;color:var(--navy);}
+.logo-text h1{font-family:'Playfair Display',serif;font-size:1rem;color:var(--white);}
+.logo-text p{font-size:.67rem;color:rgba(255,255,255,.5);letter-spacing:.08em;text-transform:uppercase;}
+.btn-ghost{background:transparent;border:1px solid rgba(201,168,76,.4);color:var(--gold-light);padding:6px 14px;border-radius:6px;font-size:.78rem;font-family:'DM Sans',sans-serif;cursor:pointer;}
+.btn-ghost:hover{background:rgba(201,168,76,.1);}
+.page{min-height:calc(100vh - 66px);}
+
+/* LANDING */
+#page-landing{display:flex;align-items:center;justify-content:center;padding:2.5rem 1.5rem;background:linear-gradient(160deg,#0D1B2A 0%,#1A2E45 50%,#0D1B2A 100%);min-height:calc(100vh - 66px);}
+.landing-card{background:var(--cream);border-radius:16px;padding:2.5rem 3rem;width:100%;max-width:500px;border:1px solid var(--border);}
+.landing-card h2{font-family:'Playfair Display',serif;font-size:1.8rem;color:var(--navy);margin-bottom:.3rem;}
+.subtitle{font-size:.85rem;color:var(--muted);margin-bottom:1.5rem;line-height:1.5;}
+.deco{width:44px;height:3px;background:var(--gold);border-radius:2px;margin-bottom:1.4rem;}
+.pills{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:1.7rem;}
+.pill{padding:4px 11px;border-radius:20px;font-size:.72rem;font-weight:500;background:rgba(13,27,42,.07);color:var(--navy);border:1px solid rgba(13,27,42,.12);}
+.fg{margin-bottom:1.1rem;}
+.fg label{display:block;font-size:.75rem;font-weight:500;color:var(--muted);margin-bottom:4px;letter-spacing:.05em;text-transform:uppercase;}
+.fg input{width:100%;padding:11px 13px;border:1.5px solid var(--border);border-radius:8px;font-size:.9rem;font-family:'DM Sans',sans-serif;background:var(--white);color:var(--text);outline:none;transition:border-color .2s;}
+.fg input:focus{border-color:var(--gold);}
+.btn-primary{width:100%;padding:12px;background:var(--navy);color:var(--white);border:none;border-radius:8px;font-size:.9rem;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;position:relative;overflow:hidden;transition:background .2s;}
+.btn-primary::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--gold);}
+.btn-primary:hover{background:var(--navy-light);}
+.btn-primary:disabled{opacity:.6;cursor:not-allowed;}
+.err{color:var(--danger);font-size:.79rem;margin-top:.7rem;padding:8px 11px;background:rgba(192,57,43,.08);border-radius:6px;border-left:3px solid var(--danger);}
+
+/* TAB WARNING */
+#tab-overlay{position:fixed;inset:0;background:rgba(13,27,42,.93);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;}
+.tw-box{background:var(--warn-bg);border:2px solid var(--warn);border-radius:14px;padding:2rem 2.5rem;max-width:420px;text-align:center;}
+.tw-icon{font-size:2.4rem;margin-bottom:8px;}
+.tw-box h3{font-family:'Playfair Display',serif;font-size:1.25rem;color:#7a3800;margin-bottom:7px;}
+.tw-box p{font-size:.83rem;color:#8a4a00;line-height:1.6;}
+.tw-stats{display:flex;gap:14px;justify-content:center;margin-top:12px;}
+.tw-stat{background:rgba(230,126,34,.12);border-radius:8px;padding:8px 18px;text-align:center;}
+.tw-stat .v{font-size:1.4rem;font-weight:700;color:var(--warn);}
+.tw-stat .l{font-size:.67rem;color:#8a4a00;text-transform:uppercase;letter-spacing:.05em;}
+.btn-return{padding:11px 34px;background:var(--navy);color:var(--gold-light);border:none;border-radius:8px;font-size:.9rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;border-bottom:3px solid var(--gold);}
+
+/* EXAM */
+#page-exam{padding:1.5rem;}
+.exam-wrap{max-width:780px;margin:0 auto;}
+.exam-hdr{background:var(--navy);color:var(--white);border-radius:12px;padding:1.1rem 1.7rem;margin-bottom:1.1rem;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--gold);}
+.exam-meta h3{font-family:'Playfair Display',serif;font-size:1.05rem;}
+.exam-meta p{font-size:.74rem;color:rgba(255,255,255,.5);margin-top:2px;}
+.hdr-right{display:flex;align-items:center;gap:8px;}
+.cheat-bar{background:rgba(230,126,34,.1);border:1px solid rgba(230,126,34,.3);border-radius:8px;padding:5px 13px;text-align:center;}
+.cheat-bar .cv{font-size:1rem;font-weight:700;color:var(--warn);}
+.cheat-bar small{font-size:.6rem;color:rgba(255,255,255,.4);display:block;text-transform:uppercase;}
+.timer-box{background:rgba(201,168,76,.12);border:1px solid rgba(201,168,76,.3);border-radius:8px;padding:5px 14px;text-align:center;}
+.timer-box .time{font-size:1.45rem;font-weight:600;color:var(--gold-light);font-family:monospace;}
+.timer-box small{font-size:.6rem;color:rgba(255,255,255,.4);display:block;text-transform:uppercase;}
+.timer-warn{color:#e74c3c!important;}
+.prog-outer{height:4px;background:var(--cream-dark);border-radius:3px;margin-bottom:1.1rem;overflow:hidden;}
+.prog-inner{height:100%;background:var(--gold);border-radius:3px;transition:width .4s;}
+.step-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:1.1rem;}
+.stab{padding:5px 12px;border-radius:20px;font-size:.75rem;cursor:pointer;border:1.5px solid var(--border);background:var(--white);color:var(--muted);font-family:'DM Sans',sans-serif;transition:all .15s;}
+.stab.active{background:var(--navy);color:var(--gold-light);border-color:var(--navy);}
+.stab.done{border-color:rgba(42,122,90,.4);color:#2a7a5a;background:rgba(42,122,90,.06);}
+.sec-label{font-family:'Playfair Display',serif;font-size:.92rem;font-weight:600;padding:6px 13px;background:var(--navy);color:var(--gold-light);border-radius:6px;display:inline-block;margin-bottom:.9rem;}
+.q-card{background:var(--white);border-radius:12px;border:1.5px solid var(--border);padding:1.3rem;margin-bottom:.9rem;}
+.q-card:hover{border-color:rgba(201,168,76,.4);}
+.q-num{font-size:.67rem;font-weight:600;color:var(--gold);letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;}
+.q-text{font-size:.9rem;line-height:1.6;margin-bottom:.85rem;}
+.q-passage{background:var(--cream);border-left:3px solid var(--gold);padding:9px 13px;border-radius:0 6px 6px 0;font-size:.83rem;line-height:1.6;color:var(--muted);margin-bottom:.85rem;font-style:italic;}
+.opts{display:flex;flex-direction:column;gap:7px;}
+.opt-lbl{display:flex;align-items:flex-start;gap:9px;padding:9px 13px;border-radius:8px;border:1.5px solid var(--border);cursor:pointer;font-size:.86rem;line-height:1.4;transition:all .15s;}
+.opt-lbl:hover{border-color:var(--gold);background:rgba(201,168,76,.04);}
+.opt-lbl input[type=radio]{margin-top:2px;accent-color:var(--gold);}
+.opt-lbl.selected{border-color:var(--gold);background:rgba(201,168,76,.08);}
+.nav-btns{display:flex;gap:10px;justify-content:space-between;margin-top:1.6rem;padding-top:1.1rem;border-top:1px solid var(--border);}
+.btn-nav{padding:9px 22px;border-radius:8px;font-size:.85rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;border:1.5px solid var(--navy);color:var(--navy);background:transparent;transition:all .2s;}
+.btn-nav:hover{background:var(--navy);color:var(--white);}
+.btn-nav.primary{background:var(--navy);color:var(--white);}
+.btn-nav.primary:hover{background:var(--navy-light);}
+
+/* VOICE RECORDER */
+.voice-card{background:var(--white);border-radius:14px;border:1.5px solid var(--border);padding:1.8rem;margin-bottom:1rem;}
+.voice-q{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--navy);margin-bottom:.5rem;line-height:1.5;}
+.voice-ctx{font-size:.82rem;color:var(--muted);line-height:1.6;margin-bottom:1.3rem;padding:9px 13px;background:var(--cream);border-radius:8px;border-left:3px solid var(--gold);}
+.rec-ui{display:flex;flex-direction:column;align-items:center;gap:13px;}
+.rec-btn-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;}
+.rec-btn{width:76px;height:76px;border-radius:50%;border:none;cursor:pointer;font-size:1.6rem;transition:all .2s;display:flex;align-items:center;justify-content:center;}
+.rec-btn.idle{background:var(--navy);box-shadow:0 4px 18px rgba(13,27,42,.3);}
+.rec-btn.idle:hover{background:var(--navy-light);transform:scale(1.05);}
+.rec-btn.recording{background:#e74c3c;box-shadow:0 4px 18px rgba(231,76,60,.4);animation:pulse-r 1.2s infinite;}
+.rec-btn.done-state{background:var(--success);box-shadow:0 4px 18px rgba(42,122,90,.3);}
+@keyframes pulse-r{0%,100%{transform:scale(1);}50%{transform:scale(1.06);}}
+.rec-ring{position:absolute;inset:-8px;border-radius:50%;border:2px solid #e74c3c;opacity:0;animation:ring-out 1.2s infinite;}
+@keyframes ring-out{0%{opacity:.6;transform:scale(1);}100%{opacity:0;transform:scale(1.35);}}
+.rec-time-disp{font-size:1.05rem;font-family:monospace;color:var(--navy);font-weight:600;}
+.waveform{display:flex;align-items:center;gap:3px;height:36px;}
+.waveform span{width:4px;background:var(--gold);border-radius:2px;animation:wave .8s ease-in-out infinite;}
+.waveform span:nth-child(2){animation-delay:.1s;}.waveform span:nth-child(3){animation-delay:.2s;}
+.waveform span:nth-child(4){animation-delay:.3s;}.waveform span:nth-child(5){animation-delay:.4s;}
+.waveform span:nth-child(6){animation-delay:.3s;}.waveform span:nth-child(7){animation-delay:.2s;}
+.waveform span:nth-child(8){animation-delay:.1s;}
+@keyframes wave{0%,100%{height:6px;}50%{height:30px;}}
+.rec-status-txt{font-size:.81rem;color:var(--muted);text-align:center;}
+.rec-status-txt.live{color:#e74c3c;font-weight:600;}
+.rec-status-txt.done-st{color:var(--success);font-weight:600;}
+.rec-min-note{font-size:.72rem;color:var(--muted);text-align:center;}
+.rec-warn-note{font-size:.73rem;color:var(--warn);text-align:center;}
+.audio-preview{width:100%;max-width:380px;margin:0;}
+.btn-rerecord{padding:7px 18px;background:transparent;border:1.5px solid var(--border);border-radius:6px;font-size:.79rem;cursor:pointer;font-family:'DM Sans',sans-serif;color:var(--muted);}
+.btn-rerecord:hover{border-color:var(--gold);color:var(--navy);}
+.voice-done-badge{background:rgba(42,122,90,.1);border:1px solid rgba(42,122,90,.3);border-radius:8px;padding:10px 20px;color:#1a5c30;font-size:.83rem;font-weight:500;text-align:center;}
+.accept-btn{padding:9px 26px;background:var(--success);color:var(--white);border:none;border-radius:8px;font-size:.86rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.accept-btn:hover{background:#1a5c30;}
+
+/* RESULTS */
+#page-results{padding:2.5rem 1.5rem;}
+.results-wrap{max-width:640px;margin:0 auto;}
+.result-hero{background:var(--navy);border-radius:16px;padding:2.1rem;text-align:center;margin-bottom:1.3rem;border-bottom:3px solid var(--gold);}
+.result-hero h2{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--white);margin-bottom:.3rem;}
+.score-circle{width:108px;height:108px;border-radius:50%;border:4px solid var(--gold);margin:1.1rem auto;display:flex;align-items:center;justify-content:center;flex-direction:column;}
+.score-circle .big{font-size:1.75rem;font-weight:700;color:var(--gold-light);}
+.score-circle .sm{font-size:.67rem;color:rgba(255,255,255,.5);}
+.lvl-badge{display:inline-block;padding:5px 17px;border-radius:20px;background:rgba(201,168,76,.15);border:1px solid rgba(201,168,76,.4);color:var(--gold-light);font-size:.8rem;font-weight:500;margin-top:.4rem;}
+.result-bd{background:var(--white);border-radius:12px;border:1.5px solid var(--border);overflow:hidden;margin-bottom:1.1rem;}
+.rb-row{display:flex;justify-content:space-between;align-items:center;padding:11px 17px;border-bottom:1px solid var(--border);font-size:.85rem;}
+.rb-row:last-child{border-bottom:none;}
+.rb-row span:first-child{color:var(--muted);}
+.rb-row span:last-child{font-weight:500;color:var(--navy);}
+.cheat-sum{background:var(--warn-bg);border:1.5px solid rgba(230,126,34,.4);border-radius:12px;padding:.9rem 1.1rem;margin-bottom:1.1rem;}
+.cheat-sum h4{font-size:.78rem;font-weight:600;color:var(--warn);margin-bottom:9px;text-transform:uppercase;letter-spacing:.06em;}
+.cheat-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;}
+.cheat-item{text-align:center;background:rgba(230,126,34,.08);border-radius:8px;padding:7px;}
+.cheat-item .cv{font-size:1.2rem;font-weight:700;color:var(--warn);}
+.cheat-item .cl{font-size:.67rem;color:#8a4a00;text-transform:uppercase;letter-spacing:.05em;}
+.result-note{font-size:.78rem;color:var(--muted);text-align:center;line-height:1.6;padding:.9rem;background:var(--cream-dark);border-radius:8px;}
+
+/* ADMIN */
+#page-admin{padding:1.6rem 1.5rem;background:var(--cream);}
+.admin-wrap{max-width:1300px;margin:0 auto;}
+.admin-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.3rem;flex-wrap:wrap;gap:10px;}
+.admin-topbar h2{font-family:'Playfair Display',serif;font-size:1.35rem;color:var(--navy);}
+.admin-role-badge{padding:3px 12px;border-radius:20px;font-size:.72rem;font-weight:600;letter-spacing:.05em;}
+.role-master{background:rgba(201,168,76,.15);color:#7a5400;border:1px solid rgba(201,168,76,.4);}
+.role-sub{background:rgba(13,27,42,.1);color:var(--navy);border:1px solid rgba(13,27,42,.2);}
+.admin-nav-tabs{display:flex;gap:8px;margin-bottom:1.3rem;flex-wrap:wrap;}
+.a-tab{padding:7px 18px;border-radius:8px;font-size:.8rem;cursor:pointer;border:1.5px solid var(--border);background:var(--white);color:var(--muted);font-family:'DM Sans',sans-serif;transition:all .15s;}
+.a-tab.active{background:var(--navy);color:var(--gold-light);border-color:var(--navy);}
+.stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin-bottom:1.3rem;}
+.stat-card{background:var(--white);border:1.5px solid var(--border);border-radius:10px;padding:.85rem 1rem;}
+.stat-card .val{font-size:1.65rem;font-weight:600;color:var(--navy);}
+.stat-card .lbl{font-size:.68rem;color:var(--muted);margin-top:2px;text-transform:uppercase;letter-spacing:.05em;}
+.table-wrap{background:var(--white);border:1.5px solid var(--border);border-radius:12px;overflow:hidden;}
+.table-hdr{display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.3rem;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:7px;}
+.table-hdr h3{font-size:.88rem;font-weight:500;color:var(--navy);}
+table{width:100%;border-collapse:collapse;}
+thead tr{background:var(--cream);}
+th{text-align:left;padding:8px 11px;font-size:.66rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);}
+td{padding:9px 11px;font-size:.8rem;border-bottom:1px solid rgba(201,168,76,.1);color:var(--text);vertical-align:middle;}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(201,168,76,.02);}
+.badge{display:inline-block;padding:2px 8px;border-radius:11px;font-size:.68rem;font-weight:500;}
+.b-green{background:rgba(42,122,90,.12);color:#1a6040;}
+.b-navy{background:rgba(13,27,42,.1);color:var(--navy);}
+.b-red{background:rgba(192,57,43,.1);color:var(--danger);}
+.b-warn{background:rgba(230,126,34,.12);color:#8a4a00;}
+.b-gold{background:rgba(201,168,76,.15);color:#7a5400;}
+.search-in{padding:5px 10px;border:1.5px solid var(--border);border-radius:6px;font-size:.8rem;font-family:'DM Sans',sans-serif;outline:none;background:var(--cream);color:var(--text);}
+.search-in:focus{border-color:var(--gold);}
+.empty-st{text-align:center;padding:2.5rem 1.5rem;color:var(--muted);font-size:.85rem;}
+.export-btn{padding:5px 12px;background:var(--navy);color:var(--gold-light);border:none;border-radius:6px;font-size:.76rem;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.export-btn:hover{background:var(--navy-light);}
+.icon-btn{padding:4px 10px;border:none;border-radius:5px;font-size:.71rem;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.play-btn{background:var(--navy);color:var(--gold-light);}
+.play-btn:hover{background:var(--navy-light);}
+.grade-btn{background:rgba(42,122,90,.1);color:#1a5c30;border:1px solid rgba(42,122,90,.3);}
+.grade-btn:hover{background:rgba(42,122,90,.2);}
+.del-btn{background:rgba(192,57,43,.08);color:var(--danger);border:1px solid rgba(192,57,43,.25);}
+.del-btn:hover{background:rgba(192,57,43,.15);}
+.b-gold{background:rgba(201,168,76,.15);color:#7a5400;}
+.graded-info{font-size:.7rem;color:var(--muted);}
+
+/* CRED PANEL */
+.cred-section{background:var(--white);border:1.5px solid var(--border);border-radius:12px;padding:1.3rem 1.5rem;margin-bottom:1rem;}
+.cred-section h3{font-family:'Playfair Display',serif;font-size:1rem;color:var(--navy);margin-bottom:1rem;}
+.cred-row{display:flex;align-items:center;gap:10px;padding:.7rem 0;border-bottom:1px solid var(--border);flex-wrap:wrap;}
+.cred-row:last-of-type{border-bottom:none;}
+.cred-name{font-weight:500;font-size:.85rem;flex:1;min-width:120px;}
+.cred-role{font-size:.75rem;color:var(--muted);}
+.form-row{display:grid;grid-template-columns:1fr 1fr auto;gap:9px;align-items:end;margin-top:1rem;}
+.form-row input{padding:9px 11px;border:1.5px solid var(--border);border-radius:7px;font-size:.82rem;font-family:'DM Sans',sans-serif;outline:none;background:var(--cream);color:var(--text);}
+.form-row input:focus{border-color:var(--gold);}
+.btn-sm{padding:9px 16px;border-radius:7px;font-size:.8rem;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;border:none;}
+.btn-add{background:var(--navy);color:var(--white);}
+.btn-add:hover{background:var(--navy-light);}
+.btn-save{background:var(--success);color:var(--white);}
+.btn-save:hover{background:#1a5c30;}
+.change-cred-form{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:.8rem;}
+.change-cred-form input{padding:9px 11px;border:1.5px solid var(--border);border-radius:7px;font-size:.82rem;font-family:'DM Sans',sans-serif;outline:none;background:var(--cream);color:var(--text);}
+.change-cred-form input:focus{border-color:var(--gold);}
+.success-msg{color:var(--success);font-size:.79rem;margin-top:.5rem;padding:7px 11px;background:rgba(42,122,90,.08);border-radius:6px;border-left:3px solid var(--success);}
+
+/* MODALS */
+.modal-overlay{position:fixed;inset:0;background:rgba(13,27,42,.72);display:flex;align-items:center;justify-content:center;z-index:1000;}
+.modal-box{background:var(--cream);border-radius:14px;padding:2rem 2.2rem;width:100%;max-width:390px;border:1px solid var(--border);}
+.modal-box h3{font-family:'Playfair Display',serif;font-size:1.15rem;margin-bottom:1.2rem;color:var(--navy);}
+.modal-lg{max-width:540px;}
+
+/* GRADE MODAL */
+.grade-modal-content{display:flex;flex-direction:column;gap:12px;}
+.grade-q-label{font-size:.82rem;color:var(--muted);margin-bottom:3px;}
+.grade-q-text{font-size:.9rem;font-weight:500;color:var(--navy);margin-bottom:.8rem;line-height:1.5;}
+.grade-audio{width:100%;margin-bottom:.5rem;}
+.slider-group{background:var(--cream);border-radius:8px;padding:.9rem 1rem;}
+.slider-group label{font-size:.78rem;font-weight:600;color:var(--navy);display:flex;justify-content:space-between;margin-bottom:5px;}
+.slider-group label span{color:var(--gold);font-size:.9rem;}
+input[type=range]{width:100%;accent-color:var(--gold);cursor:pointer;}
+.grade-total{background:var(--navy);color:var(--gold-light);border-radius:8px;padding:.7rem 1rem;text-align:center;font-size:.85rem;}
+.grade-total strong{font-size:1.1rem;}
+.grader-field input{width:100%;padding:9px 11px;border:1.5px solid var(--border);border-radius:7px;font-size:.85rem;font-family:'DM Sans',sans-serif;outline:none;background:var(--white);}
+.grader-field input:focus{border-color:var(--gold);}
+.grader-field label{font-size:.76rem;font-weight:600;color:var(--navy);display:block;margin-bottom:4px;letter-spacing:.04em;text-transform:uppercase;}
+
+/* AUDIO MODAL */
+.audio-modal-box{background:var(--cream);border-radius:14px;padding:1.8rem;width:100%;max-width:420px;border:1px solid var(--border);}
+.audio-modal-box h3{font-family:'Playfair Display',serif;font-size:1.05rem;color:var(--navy);margin-bottom:.9rem;}
+.audio-modal-box audio{width:100%;margin-bottom:.9rem;}
+
+.spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:middle;margin-right:4px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+@media(max-width:640px){
+  .landing-card{padding:1.8rem 1.3rem;}
+  .exam-hdr{flex-direction:column;gap:8px;}
+  th,td{padding:6px 8px;font-size:.73rem;}
+  .stat-grid{grid-template-columns:1fr 1fr;}
+  .cheat-grid{grid-template-columns:1fr 1fr;}
+  .form-row{grid-template-columns:1fr;}
+  .change-cred-form{grid-template-columns:1fr;}
+}
+
+/* LANDING TOGGLE */
+.landing-toggle{display:flex;gap:0;margin-bottom:1.4rem;border:1.5px solid var(--border);border-radius:8px;overflow:hidden;}
+.ltog-btn{flex:1;padding:9px;background:transparent;border:none;font-size:.82rem;font-family:'DM Sans',sans-serif;cursor:pointer;color:var(--muted);transition:all .2s;}
+.ltog-btn.active{background:var(--navy);color:var(--gold-light);}
+
+/* EXAM NUMBER REMINDER BOX */
+.exam-no-reminder{background:var(--navy);border-radius:12px;padding:1.3rem 1.5rem;text-align:center;margin-bottom:1.2rem;border:1px solid rgba(201,168,76,.3);}
+.exam-no-reminder p{font-size:.8rem;color:rgba(255,255,255,.6);margin-bottom:.4rem;}
+.exam-no-reminder .big-code{font-size:1.6rem;font-weight:700;color:var(--gold-light);letter-spacing:.12em;font-family:monospace;}
+.exam-no-reminder .sub{font-size:.74rem;color:rgba(255,255,255,.45);margin-top:.4rem;line-height:1.5;}
+
+/* PDF DOWNLOAD BUTTON */
+.btn-pdf{width:100%;padding:11px;background:transparent;color:var(--navy);border:1.5px solid var(--gold);border-radius:8px;font-size:.88rem;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;transition:all .2s;margin-top:.7rem;}
+.btn-pdf:hover{background:rgba(201,168,76,.1);}
+
+/* GRADE MODAL QUESTION BOX */
+.gm-q-box{background:var(--cream);border-left:3px solid var(--gold);border-radius:0 8px 8px 0;padding:10px 14px;margin-bottom:.5rem;}
+.gm-q-box .lbl{font-size:.69rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:.07em;margin-bottom:4px;}
+.gm-q-box .txt{font-size:.85rem;color:var(--navy);line-height:1.55;font-style:italic;}
+.gm-candidate{font-size:.8rem;color:var(--muted);margin-bottom:.8rem;}
+.gm-candidate strong{color:var(--navy);}
+
+/* PRINT / PDF STYLES */
+/* QUESTION EDITOR */
+.q-edit-section{background:var(--white);border:1.5px solid var(--border);border-radius:10px;padding:1rem 1.2rem;margin-bottom:1rem;}
+.q-edit-section h4{font-size:.88rem;font-weight:600;color:var(--navy);margin-bottom:.8rem;display:flex;align-items:center;justify-content:space-between;}
+.q-edit-item{background:var(--cream);border-radius:8px;padding:.9rem 1rem;margin-bottom:.7rem;border:1px solid var(--border);}
+.q-edit-item textarea{width:100%;padding:8px 10px;border:1.5px solid var(--border);border-radius:6px;font-size:.82rem;font-family:'DM Sans',sans-serif;outline:none;background:var(--white);resize:vertical;min-height:52px;color:var(--text);}
+.q-edit-item textarea:focus{border-color:var(--gold);}
+.q-edit-item input[type=text]{width:100%;padding:7px 10px;border:1.5px solid var(--border);border-radius:6px;font-size:.82rem;font-family:'DM Sans',sans-serif;outline:none;background:var(--white);color:var(--text);}
+.q-edit-item input[type=text]:focus{border-color:var(--gold);}
+.q-opts-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:.5rem;}
+.q-opt-wrap{display:flex;align-items:center;gap:6px;}
+.q-opt-wrap input[type=radio]{accent-color:var(--gold);cursor:pointer;}
+.q-opt-wrap span{font-size:.72rem;color:var(--muted);white-space:nowrap;}
+.q-edit-lbl{font-size:.72rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px;display:block;}
+.q-edit-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:.6rem;}
+.btn-q-del{padding:4px 12px;background:rgba(192,57,43,.08);color:var(--danger);border:1px solid rgba(192,57,43,.25);border-radius:5px;font-size:.75rem;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.btn-q-del:hover{background:rgba(192,57,43,.15);}
+.btn-q-add{padding:7px 16px;background:var(--navy);color:var(--gold-light);border:none;border-radius:6px;font-size:.78rem;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.btn-q-add:hover{background:var(--navy-light);}
+.btn-q-reset{padding:7px 14px;background:transparent;color:var(--muted);border:1.5px solid var(--border);border-radius:6px;font-size:.75rem;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.btn-q-reset:hover{border-color:var(--danger);color:var(--danger);}
+.btn-q-save{padding:7px 18px;background:var(--success);color:var(--white);border:none;border-radius:6px;font-size:.78rem;cursor:pointer;font-family:'DM Sans',sans-serif;}
+.btn-q-save:hover{background:#1a5c30;}
+.voice-edit-item{background:var(--cream);border-radius:8px;padding:.9rem 1rem;margin-bottom:.7rem;border:1px solid rgba(201,168,76,.3);}
+.voice-edit-item textarea{width:100%;padding:8px 10px;border:1.5px solid var(--border);border-radius:6px;font-size:.82rem;font-family:'DM Sans',sans-serif;outline:none;background:var(--white);resize:vertical;min-height:52px;color:var(--text);margin-top:3px;}
+.voice-edit-item textarea:focus{border-color:var(--gold);}
+.q-save-bar{display:flex;gap:9px;align-items:center;justify-content:flex-end;padding:.8rem 0;border-top:1px solid var(--border);margin-top:.5rem;}
+
+@media print{
+  .cheat-sum,.result-note,#page-landing,#page-exam,#page-admin{display:none!important;}
+  body{background:#fff;font-family:'DM Sans',sans-serif;}
+  #page-results{display:block!important;padding:0;}
+  .results-wrap{max-width:100%;margin:0;padding:20px;}
+  .result-hero{background:#0D1B2A;-webkit-print-color-adjust:exact;print-color-adjust:exact;border-radius:8px;padding:1.5rem;margin-bottom:1rem;}
+  .result-bd{border:1px solid #ddd;border-radius:8px;}
+  .rb-row{padding:8px 14px;}
+  .pdf-print-header{display:block!important;text-align:center;margin-bottom:1rem;padding-bottom:.8rem;border-bottom:2px solid #C9A84C;}
+  .pdf-print-header h2{font-family:'Playfair Display',serif;font-size:1.3rem;color:#0D1B2A;}
+  .pdf-print-header p{font-size:.8rem;color:#5A6072;margin-top:3px;}
+  .pdf-integrity{display:block!important;}
+}
+.pdf-print-header{display:none;}
+.pdf-integrity{display:none;}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo" id="logo-btn" style="cursor:pointer;" title="Return to Home">
+    <img src="data:image/jpeg;base64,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" alt="Mirror Advisors" style="width:44px;height:44px;border-radius:50%;object-fit:cover;flex-shrink:0;">
+    <div class="logo-text" style="margin-left:10px;">
+      <h1>Language Proficiency Assessment</h1>
+      <p>Mirror Advisors Test</p>
+    </div>
+  </div>
+  <button class="btn-ghost" onclick="showLogin()">Admin Panel</button>
+</header>
+
+<!-- TAB WARNING -->
+<div id="tab-overlay" class="hidden">
+  <div class="tw-box">
+    <div class="tw-icon">⚠️</div>
+    <h3>You Left the Exam!</h3>
+    <p>Leaving this window is recorded and reported to the administrator. This activity is monitored to ensure exam integrity.</p>
+    <div class="tw-stats">
+      <div class="tw-stat"><div class="v" id="tw-count">0</div><div class="l">Times Left</div></div>
+      <div class="tw-stat"><div class="v" id="tw-away">0s</div><div class="l">Time Away</div></div>
+    </div>
+  </div>
+  <button class="btn-return" onclick="returnToExam()">↩ Return to Exam</button>
+</div>
+
+<!-- AUDIO PLAYBACK MODAL -->
+<div id="audio-modal" class="modal-overlay hidden">
+  <div class="audio-modal-box">
+    <h3 id="aud-title">Voice Recording</h3>
+    <audio id="aud-player" controls class="grade-audio"></audio>
+    <button class="btn-primary" onclick="closeAudioModal()" style="width:auto;padding:8px 22px;">Close</button>
+  </div>
+</div>
+
+<!-- GRADE MODAL -->
+<div id="grade-modal" class="modal-overlay hidden">
+  <div class="modal-box modal-lg">
+    <h3>Grade Voice Recording</h3>
+    <div class="grade-modal-content">
+      <div class="gm-candidate">Candidate: <strong id="gm-candidate"></strong> &nbsp;·&nbsp; Voice <strong id="gm-vnum"></strong> of 2</div>
+      <div class="gm-q-box">
+        <div class="lbl">Question Asked</div>
+        <div class="txt" id="gm-question"></div>
+      </div>
+      <audio id="gm-audio" controls class="grade-audio"></audio>
+      <div class="slider-group">
+        <label>Understandability — clarity &amp; pronunciation <span id="und-val">5</span>/10</label>
+        <input type="range" min="1" max="10" value="5" id="und-slider" oninput="updateGradeCalc()">
+      </div>
+      <div class="slider-group">
+        <label>Content Quality — relevance &amp; completeness of answer <span id="cnt-val">5</span>/10</label>
+        <input type="range" min="1" max="10" value="5" id="cnt-slider" oninput="updateGradeCalc()">
+      </div>
+      <div class="grade-total">
+        This recording's contribution to final score: <strong id="gm-pct">10.00%</strong> out of 20%
+        <div style="font-size:.72rem;opacity:.7;margin-top:3px;">Both recordings averaged → ×20% weight on final score</div>
+      </div>
+      <div class="grader-field">
+        <label>Graded By</label>
+        <input type="text" id="grader-name-input" placeholder="Grader name" readonly style="background:var(--cream-dark);cursor:default;">
+      </div>
+      <div style="display:flex;gap:9px;justify-content:flex-end;margin-top:4px;">
+        <button class="btn-nav" onclick="closeGradeModal()">Cancel</button>
+        <button class="btn-nav primary" onclick="submitGrade()">Save Grade ✓</button>
+      </div>
+      <div id="grade-err" class="err hidden"></div>
+    </div>
+  </div>
+</div>
+
+<!-- LOGIN MODAL -->
+<div id="login-modal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <h3>Admin Access</h3>
+    <div class="fg"><label>Username</label><input type="text" id="login-user" autocomplete="off" placeholder="Username"></div>
+    <div class="fg"><label>Password</label><input type="password" id="login-pass" placeholder="Password"></div>
+    <button class="btn-primary" onclick="doLogin()">Login to Dashboard</button>
+    <div id="login-err" class="err hidden"></div>
+    <button onclick="closeLogin()" style="background:none;border:none;width:100%;margin-top:.8rem;font-size:.79rem;color:var(--muted);cursor:pointer;">Cancel</button>
+  </div>
+</div>
+
+<!-- RESUME EXAM MODAL -->
+<div id="modal-resume" class="modal-overlay hidden">
+  <div class="modal-box">
+    <div style="text-align:center;margin-bottom:1rem;">
+      <div style="font-size:2rem;margin-bottom:.3rem;">⏸</div>
+      <h3 style="margin-bottom:.3rem;">Resume Your Exam</h3>
+      <p style="font-size:.82rem;color:var(--muted);line-height:1.5;">Enter your registered name and exam number to continue where you left off.</p>
+    </div>
+    <div style="background:var(--warn-bg);border:1px solid rgba(230,126,34,.35);border-radius:8px;padding:.7rem .9rem;margin-bottom:1rem;font-size:.79rem;color:#8a4a00;line-height:1.5;">
+      ⚠ This counts as a tab exit. Your exam timer is still running.
+    </div>
+    <div class="fg"><label>Full Name (as registered)</label><input type="text" id="resume-name" placeholder="Enter your name" autocomplete="off"></div>
+    <div class="fg"><label>Exam Number</label><input type="text" id="resume-exam" placeholder="e.g. MA-2024-001" autocomplete="off"></div>
+    <button class="btn-primary" id="resume-btn">↩ Resume Exam</button>
+    <div id="resume-err" class="err hidden"></div>
+    <button id="resume-cancel-btn" style="background:none;border:none;width:100%;margin-top:.8rem;font-size:.79rem;color:var(--muted);cursor:pointer;">Go to Homepage Instead</button>
+  </div>
+</div>
+
+<!-- CONFIRM DELETE MODAL -->
+<div id="confirm-modal" class="modal-overlay hidden">
+  <div class="modal-box">
+    <h3 id="confirm-title">Confirm Delete</h3>
+    <p id="confirm-msg" style="font-size:.85rem;color:var(--muted);margin-bottom:1.1rem;line-height:1.6;"></p>
+    <div style="background:var(--warn-bg);border:1px solid rgba(230,126,34,.35);border-radius:8px;padding:.9rem 1rem;margin-bottom:1.1rem;">
+      <div style="font-size:.75rem;font-weight:600;color:var(--warn);text-transform:uppercase;letter-spacing:.05em;margin-bottom:.4rem;">⚠ This action is irreversible</div>
+      <div style="font-size:.8rem;color:#8a4a00;line-height:1.5;" id="confirm-cascade-note"></div>
+    </div>
+    <div class="fg" style="margin-bottom:.9rem;">
+      <label style="font-size:.74rem;font-weight:600;color:var(--navy);text-transform:uppercase;letter-spacing:.05em;">Enter your password to confirm</label>
+      <input type="password" id="confirm-pass" placeholder="Your admin password" autocomplete="off"
+        style="width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:7px;font-size:.88rem;font-family:'DM Sans',sans-serif;outline:none;margin-top:5px;">
+    </div>
+    <div id="confirm-pass-err" class="err hidden" style="margin-bottom:.7rem;"></div>
+    <div style="display:flex;gap:9px;justify-content:flex-end;">
+      <button class="btn-nav" id="confirm-cancel-btn">Cancel</button>
+      <button class="icon-btn del-btn" style="padding:9px 18px;font-size:.83rem;" id="confirm-ok-btn">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- LANDING -->
+<div id="page-landing" class="page">
+  <div style="display:flex;align-items:center;justify-content:center;padding:2.5rem 1.5rem;background:linear-gradient(160deg,#0D1B2A 0%,#1A2E45 50%,#0D1B2A 100%);min-height:calc(100vh - 66px);">
+    <div class="landing-card">
+      <!-- Toggle -->
+      <div class="landing-toggle">
+        <button class="ltog-btn active" id="ltog-exam" onclick="landingTab('exam')">📝 Take Exam</button>
+        <button class="ltog-btn" id="ltog-results" onclick="landingTab('results')">📊 View My Results</button>
+      </div>
+
+      <!-- TAKE EXAM PANEL -->
+      <div id="landing-exam-panel">
+        <h2>Begin Your Assessment</h2>
+        <p class="subtitle">This official language proficiency examination includes voice response and written sections. All activity is monitored.</p>
+        <div class="deco"></div>
+        <div class="pills">
+          <span class="pill">🎙 2 Voice Sections</span>
+          <span class="pill">📝 24 Written Questions</span>
+          <span class="pill">⏱ 15 Minutes</span>
+          <span class="pill">🔒 One Attempt Only</span>
+          <span class="pill">👁 Tab Monitoring Active</span>
+        </div>
+        <div class="fg"><label>Full Name</label><input type="text" id="inp-name" placeholder="Enter your full name" autocomplete="off"></div>
+        <div class="fg"><label>Exam Number</label><input type="text" id="inp-exam" placeholder="e.g. MA-2024-001" autocomplete="off"></div>
+        <button class="btn-primary" id="btn-start" onclick="startExam()">Start Assessment →</button>
+        <div id="land-err" class="err hidden"></div>
+        <p style="font-size:.71rem;color:var(--muted);margin-top:.9rem;text-align:center;">Each exam number allows only one attempt. Tab switching is logged and reported.</p>
+      </div>
+
+      <!-- VIEW RESULTS PANEL -->
+      <div id="landing-results-panel" class="hidden">
+        <h2>View Your Results</h2>
+        <p class="subtitle">Enter your exam number to retrieve your results and download a PDF copy of your report.</p>
+        <div class="deco"></div>
+        <div class="fg"><label>Exam Number</label><input type="text" id="lookup-exam" placeholder="e.g. MA-2024-001" autocomplete="off"></div>
+        <button class="btn-primary" onclick="lookupResults()">Retrieve Results →</button>
+        <div id="lookup-err" class="err hidden"></div>
+        <p style="font-size:.71rem;color:var(--muted);margin-top:.9rem;text-align:center;">Your exam number was displayed on your results screen after completing the exam.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXAM -->
+<div id="page-exam" class="page hidden">
+  <div class="exam-wrap">
+    <div class="exam-hdr">
+      <div class="exam-meta"><h3 id="ex-name">Candidate</h3><p id="ex-num">Exam #</p></div>
+      <div class="hdr-right">
+        <div class="cheat-bar"><div class="cv" id="cheat-ct">0</div><small>Tab Exits</small></div>
+        <div class="timer-box"><small>Time Remaining</small><div class="time" id="timer">15:00</div></div>
+      </div>
+    </div>
+    <div class="prog-outer"><div class="prog-inner" id="prog" style="width:0%"></div></div>
+    <div class="step-tabs" id="step-tabs"></div>
+    <div id="sec-container"></div>
+    <div class="nav-btns">
+      <button class="btn-nav" id="btn-prev" onclick="prevStep()" style="display:none">← Back</button>
+      <div style="flex:1"></div>
+      <button class="btn-nav primary" id="btn-next" onclick="nextStep()">Next →</button>
+      <button class="btn-nav primary hidden" id="btn-submit" onclick="submitExam()">Submit Exam ✓</button>
+    </div>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div id="page-results" class="page hidden">
+  <div class="results-wrap">
+    <!-- Print-only header -->
+    <div class="pdf-print-header">
+      <h2>Mirror Advisors — Language Proficiency Assessment</h2>
+      <p>Official Results Report · Mirror Advisors Test</p>
+    </div>
+
+    <!-- Exam number reminder box -->
+    <div class="exam-no-reminder">
+      <p>Your Exam Number — save this to view your results later</p>
+      <div class="big-code" id="res-examno-display">—</div>
+      <div class="sub">Use this number on the "View My Results" tab at the homepage to retrieve your report and download a PDF copy.</div>
+    </div>
+
+    <div class="result-hero">
+      <h2>Assessment Complete</h2>
+      <p id="res-name" style="color:rgba(255,255,255,.6);font-size:.8rem;margin-top:3px;"></p>
+      <div class="score-circle"><span class="big" id="res-score">--</span><span class="sm">/ 100</span></div>
+      <div class="lvl-badge" id="res-level">--</div>
+    </div>
+    <div class="cheat-sum">
+      <h4>⚠ Integrity Monitoring Report</h4>
+      <div class="cheat-grid">
+        <div class="cheat-item"><div class="cv" id="r-sw">0</div><div class="cl">Tab Exits</div></div>
+        <div class="cheat-item"><div class="cv" id="r-aw">0s</div><div class="cl">Time Away</div></div>
+        <div class="cheat-item"><div class="cv" id="r-rk">LOW</div><div class="cl">Risk Level</div></div>
+      </div>
+    </div>
+    <!-- Print-only integrity block -->
+    <div class="pdf-integrity result-bd">
+      <div class="rb-row"><span>Tab Exits</span><span id="r-sw-p">0</span></div>
+      <div class="rb-row"><span>Time Away</span><span id="r-aw-p">0s</span></div>
+      <div class="rb-row"><span>Risk Level</span><span id="r-rk-p">LOW</span></div>
+    </div>
+    <div class="result-bd">
+      <div class="rb-row"><span>Grammar &amp; Structure</span><span id="r-gr">--</span></div>
+      <div class="rb-row"><span>Reading Comprehension</span><span id="r-rd">--</span></div>
+      <div class="rb-row"><span>Vocabulary</span><span id="r-vc">--</span></div>
+      <div class="rb-row"><span>Error Detection</span><span id="r-er">--</span></div>
+      <div class="rb-row"><span>Written Score (80% weight)</span><span id="r-ws">--</span></div>
+      <div class="rb-row"><span>Voice Score (20% weight)</span><span id="r-vs">Pending grading</span></div>
+      <div class="rb-row"><span>Final Score</span><span id="r-fs" style="font-weight:700;">Pending voice grading</span></div>
+      <div class="rb-row"><span>Time Used</span><span id="r-tm">--</span></div>
+      <div class="rb-row"><span>Voice Response 1</span><span id="r-v1">--</span></div>
+      <div class="rb-row"><span>Voice Response 2</span><span id="r-v2">--</span></div>
+      <div class="rb-row"><span>Submitted</span><span id="r-date">--</span></div>
+    </div>
+    <div class="result-note">Your results and voice recordings have been saved. Your final score will include voice grading once reviewed by the assessment team. Use your exam number above to check back for updates.</div>
+    <button class="btn-pdf" onclick="downloadPDF()">⬇ Download PDF Copy of Results</button>
+    <button class="btn-nav" style="width:100%;margin-top:.6rem;text-align:center;justify-content:center;" onclick="showPage('page-landing')">← Back to Home</button>
+  </div>
+</div>
+
+<!-- ADMIN -->
+<div id="page-admin" class="page hidden">
+  <div class="admin-wrap">
+    <div class="admin-topbar">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <h2>Admin Dashboard</h2>
+        <span class="admin-role-badge" id="role-badge">Master Admin</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <span id="admin-welcome" style="font-size:.8rem;color:var(--muted);"></span>
+        <button class="btn-ghost" onclick="logout()" style="font-size:.75rem;padding:5px 12px;">Logout</button>
+      </div>
+    </div>
+
+    <!-- Admin nav tabs -->
+    <div class="admin-nav-tabs" id="admin-nav-tabs">
+      <button class="a-tab active" onclick="showAdminTab('submissions')" id="atab-submissions">📋 Submissions</button>
+      <button class="a-tab" onclick="showAdminTab('codes')" id="atab-codes">🎫 Exam Codes</button>
+      <button class="a-tab" onclick="showAdminTab('questions')" id="atab-questions">📝 Exam Questions</button>
+      <button class="a-tab" onclick="showAdminTab('credentials')" id="atab-credentials" style="display:none">🔑 Credentials</button>
+    </div>
+
+    <!-- SUBMISSIONS TAB -->
+    <div id="admin-tab-submissions">
+      <div class="stat-grid">
+        <div class="stat-card"><div class="val" id="st-total">0</div><div class="lbl">Total Exams</div></div>
+        <div class="stat-card"><div class="val" id="st-avg">—</div><div class="lbl">Avg Score</div></div>
+        <div class="stat-card"><div class="val" id="st-pass">0</div><div class="lbl">Advanced B2+</div></div>
+        <div class="stat-card"><div class="val" id="st-today">0</div><div class="lbl">Today</div></div>
+        <div class="stat-card"><div class="val" id="st-flag">0</div><div class="lbl">Flagged</div></div>
+        <div class="stat-card"><div class="val" id="st-graded">0</div><div class="lbl">Fully Graded</div></div>
+      </div>
+      <div class="table-wrap">
+        <div class="table-hdr">
+          <h3>Exam Submissions</h3>
+          <div style="display:flex;gap:7px;align-items:center;flex-wrap:wrap;">
+            <input class="search-in" id="admin-search" placeholder="Search name or exam no…" oninput="filterTable()">
+            <button class="export-btn" onclick="exportCSV()">Export CSV</button>
+          </div>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr>
+              <th>#</th><th>Name</th><th>Exam No.</th><th>Type</th>
+              <th>Written (80%)</th><th>Voice (20%)</th><th>Final Score</th><th>Level</th>
+              <th>Gram.</th><th>Read.</th><th>Vocab</th><th>Error</th>
+              <th>Tab Exits</th><th>Away</th><th>Risk</th>
+              <th>Voice 1</th><th>V1 Grade</th>
+              <th>Voice 2</th><th>V2 Grade</th>
+              <th>Submitted</th><th id="del-col-hdr"></th>
+            </tr></thead>
+            <tbody id="admin-tbody"></tbody>
+          </table>
+          <div id="admin-empty" class="empty-st hidden">No submissions yet.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXAM CODES TAB -->
+    <div id="admin-tab-codes" class="hidden">
+      <div class="cred-section">
+        <h3>🎫 Exam Code Management</h3>
+        <p style="font-size:.81rem;color:var(--muted);margin-bottom:1rem;">Create unique exam codes to distribute to examinees. Each code can only be used once. The examinee's name is registered to the code when they start the exam.</p>
+
+        <!-- Stats row -->
+        <div style="display:flex;gap:10px;margin-bottom:1.2rem;flex-wrap:wrap;">
+          <div class="stat-card" style="flex:1;min-width:100px;"><div class="val" id="codes-total">0</div><div class="lbl">Total Codes</div></div>
+          <div class="stat-card" style="flex:1;min-width:100px;"><div class="val" id="codes-unused">0</div><div class="lbl">Available</div></div>
+          <div class="stat-card" style="flex:1;min-width:100px;"><div class="val" id="codes-used">0</div><div class="lbl">Used</div></div>
+        </div>
+
+        <!-- Create codes (master only) -->
+        <div id="codes-create-section">
+          <div style="display:flex;gap:9px;align-items:flex-end;flex-wrap:wrap;margin-bottom:1rem;">
+            <div style="flex:1;min-width:160px;">
+              <label style="display:block;font-size:.73rem;font-weight:600;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em;">Exam Code</label>
+              <input type="text" id="new-code-val" placeholder="e.g. MA-2024-001" autocomplete="off" style="width:100%;padding:9px 11px;border:1.5px solid var(--border);border-radius:7px;font-size:.85rem;font-family:'DM Sans',sans-serif;outline:none;background:var(--cream);color:var(--text);">
+            </div>
+            <div style="flex:1;min-width:160px;">
+              <label style="display:block;font-size:.73rem;font-weight:600;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em;">Label / Candidate (optional)</label>
+              <input type="text" id="new-code-label" placeholder="e.g. John Smith or Batch A" autocomplete="off" style="width:100%;padding:9px 11px;border:1.5px solid var(--border);border-radius:7px;font-size:.85rem;font-family:'DM Sans',sans-serif;outline:none;background:var(--cream);color:var(--text);">
+            </div>
+            <div style="min-width:190px;">
+              <label style="display:block;font-size:.73rem;font-weight:600;color:var(--muted);margin-bottom:4px;text-transform:uppercase;letter-spacing:.05em;">Exam Type</label>
+              <select id="new-code-type" style="width:100%;padding:9px 11px;border:1.5px solid var(--border);border-radius:7px;font-size:.85rem;font-family:'DM Sans',sans-serif;outline:none;background:var(--cream);color:var(--text);cursor:pointer;">
+                <option value="pm">📋 General Project Manager</option>
+                <option value="dev">💻 Developer</option>
+              </select>
+            </div>
+            <button class="btn-sm btn-add" id="codes-create-btn" style="padding:9px 20px;white-space:nowrap;">+ Create Code</button>
+            <button class="btn-sm" id="codes-gen-btn" style="background:rgba(201,168,76,.15);color:#7a5400;border:1px solid rgba(201,168,76,.4);padding:9px 16px;white-space:nowrap;border-radius:7px;cursor:pointer;font-family:'DM Sans',sans-serif;font-size:.8rem;">⚡ Auto-Generate</button>
+          </div>
+          <div id="codes-msg" style="font-size:.78rem;margin-bottom:.8rem;"></div>
+        </div>
+
+        <!-- Codes table -->
+        <div class="table-wrap">
+          <div class="table-hdr">
+            <h3>All Exam Codes</h3>
+            <input class="search-in" id="codes-search" placeholder="Search code or label…">
+          </div>
+          <div style="overflow-x:auto;">
+            <table>
+              <thead><tr>
+                <th>#</th><th>Exam Code</th><th>Type</th><th>Label</th><th>Status</th>
+                <th>Registered To</th><th>Used At</th><th>Created By</th><th>Created At</th>
+                <th id="codes-del-hdr"></th>
+              </tr></thead>
+              <tbody id="codes-tbody"></tbody>
+            </table>
+            <div id="codes-empty" class="empty-st hidden">No exam codes created yet.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXAM QUESTIONS TAB -->
+    <div id="admin-tab-questions" class="hidden">
+      <div class="cred-section">
+        <h3>📝 Exam Question Management</h3>
+        <p style="font-size:.81rem;color:var(--muted);margin-bottom:1rem;">Edit questions for each exam type. Changes apply to future exams immediately. Use "Reset to Default" to restore original questions.</p>
+        <!-- Sub-tabs for exam type -->
+        <div style="display:flex;gap:8px;margin-bottom:1.3rem;">
+          <button class="a-tab active" id="qtab-pm" onclick="switchQTab('pm')">📋 General Project Manager</button>
+          <button class="a-tab" id="qtab-dev" onclick="switchQTab('dev')">💻 Developer</button>
+        </div>
+        <div id="q-editor-container"></div>
+      </div>
+    </div>
+
+    <!-- CREDENTIALS TAB (master only) -->
+    <div id="admin-tab-credentials" class="hidden">
+      <!-- Change master credentials -->
+      <div class="cred-section">
+        <h3>🔐 Master Admin Credentials</h3>
+        <p style="font-size:.81rem;color:var(--muted);margin-bottom:.8rem;">Change the master admin username and password.</p>
+        <div class="change-cred-form">
+          <input type="text" id="new-master-user" placeholder="New username" autocomplete="off">
+          <input type="password" id="new-master-pass" placeholder="New password">
+        </div>
+        <button class="btn-sm btn-save" style="margin-top:.7rem;" onclick="changeMasterCreds()">Save Changes</button>
+        <div id="master-cred-msg" style="margin-top:.5rem;font-size:.78rem;"></div>
+      </div>
+
+      <!-- Sub-admins -->
+      <div class="cred-section">
+        <h3>👥 Sub-Admin Accounts</h3>
+        <p style="font-size:.81rem;color:var(--muted);margin-bottom:.9rem;">Sub-admins can view submissions and grade voice recordings. They cannot delete exams or manage credentials.</p>
+        <div id="sub-admin-list"></div>
+        <div class="form-row" style="margin-top:1rem;">
+          <input type="text" id="new-sub-user" placeholder="Username" autocomplete="off">
+          <input type="password" id="new-sub-pass" placeholder="Password">
+          <button class="btn-sm btn-add" onclick="addSubAdmin()">Add</button>
+        </div>
+        <div id="sub-cred-msg" style="margin-top:.5rem;font-size:.78rem;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════
+//  STORAGE KEYS
+// ═══════════════════════════════════════════════════
+const K_DB      = "ma_lpt_db_v4";
+const K_USED    = "ma_lpt_used_v4";
+const K_VOICES  = "ma_lpt_voices_v4";
+const K_CREDS   = "ma_lpt_creds_v4";
+const K_CODES   = "ma_lpt_codes_v4";
+const K_QSETS   = "ma_lpt_qsets_v1";
+const K_INPROG  = "ma_lpt_inprogress_v1"; // saved in-progress exam state
+
+function ld(k){try{return JSON.parse(localStorage.getItem(k))||null;}catch{return null;}}
+function sv(k,v){localStorage.setItem(k,JSON.stringify(v));}
+function loadDB(){return ld(K_DB)||[];}
+function saveDB(d){sv(K_DB,d);}
+function loadUsed(){return ld(K_USED)||[];}
+function saveUsed(d){sv(K_USED,d);}
+function loadVoices(){return ld(K_VOICES)||{};}
+function saveVoices(d){try{sv(K_VOICES,d);}catch(e){console.warn("Storage full");}}
+function loadCodes(){return ld(K_CODES)||[];}
+function saveCodes(d){sv(K_CODES,d);}
+function loadQSets(){return ld(K_QSETS)||null;}
+function saveQSets(d){sv(K_QSETS,d);}
+
+// In-progress exam: save serialisable state (no blobs — those are session-only)
+function saveInProgress(){
+  if(!S.name||!S.examNo)return;
+  const data={
+    name:S.name,examNo:S.examNo,examType:S.examType,
+    step:S.step,answers:S.answers,
+    timeLeft:S.timeLeft,tabSw:S.tabSw,awaySecs:S.awaySecs,
+    vDone:S.vDone,vB64:S.vB64,
+    savedAt:Date.now()
+  };
+  sv(K_INPROG,data);
+}
+function loadInProgress(){return ld(K_INPROG)||null;}
+function clearInProgress(){localStorage.removeItem(K_INPROG);}
+
+// ── CREDENTIALS ──
+function loadCreds(){
+  const def={master:{user:"MAAdmin1",pass:"MA20262027"},subs:[]};
+  return ld(K_CREDS)||def;
+}
+function saveCreds(c){sv(K_CREDS,c);}
+
+// ═══════════════════════════════════════════════════
+//  EXAM DATA
+// ═══════════════════════════════════════════════════
+// ═══════════════════════════════════════════════════
+//  DEFAULT EXAM DATA
+// ═══════════════════════════════════════════════════
+const DEFAULT_PM = {
+  voice:[
+    {id:"vq1",question:"You are the Project Manager for a software rollout that is 3 weeks behind schedule. Your client is demanding the original deadline be kept. Walk us through how you would handle this situation.",context:"Speak clearly and in complete sentences. Describe your approach to stakeholder communication, task reprioritization, and keeping the team motivated. Minimum 30 seconds."},
+    {id:"vq2",question:"A key team member has just resigned two weeks before a critical project milestone. How do you respond, and what steps do you take to ensure the project stays on track?",context:"Address your immediate actions, work redistribution, communication with leadership, and team morale management. Minimum 30 seconds."}
+  ],
+  sections:[
+    {id:"grammar",title:"Part 1: Grammar & Structure",questions:[
+      {id:"g1",text:"She _____ to the office every day by bus.",options:["go","goes","going","gone"],answer:1},
+      {id:"g2",text:"By the time we arrived, the meeting _____ already started.",options:["has","had","have","having"],answer:1},
+      {id:"g3",text:"Neither the manager nor the employees _____ aware of the change.",options:["was","were","is","has been"],answer:1},
+      {id:"g4",text:"He suggested _____ the project deadline by one week.",options:["extend","to extend","extending","extended"],answer:2},
+      {id:"g5",text:"It is essential that every employee _____ the safety protocol.",options:["follows","follow","following","followed"],answer:1},
+      {id:"g6",text:"The equipment _____ to headquarters for repairs last week.",options:["sent","was sent","has sent","is sending"],answer:1},
+    ]},
+    {id:"reading",title:"Part 2: Reading Comprehension",questions:[
+      {id:"r1",passage:"GlobalTech now uses a 360-degree feedback system in which peers, subordinates, and supervisors all contribute assessments. The HR department claims this leads to more balanced feedback.",text:"Who participates in the 360-degree feedback process?",options:["Only supervisors","Peers, subordinates, and supervisors","External consultants","HR exclusively"],answer:1},
+      {id:"r2",passage:"The office will be closed on December 22nd for maintenance. Employees who need to work that day may request remote work authorization from their department head by December 20th.",text:"What must employees do to work on December 22nd?",options:["Come in before maintenance begins","Submit a request to HR","Request remote authorization by December 20th","Wait for CEO approval"],answer:2},
+      {id:"r3",passage:"Research shows 73% of global consumers would change habits to reduce environmental impact. Companies are investing in biodegradable materials and reducing plastic usage.",text:"What does the research indicate?",options:["Consumers prefer cheaper packaging","A majority would change habits for the environment","Most are unaware of sustainability","Companies are the primary drivers"],answer:1},
+      {id:"r4",passage:"Remote work has transformed productivity measurement. Contemporary frameworks emphasize output and goal attainment rather than hours in the office.",text:"How have productivity metrics shifted?",options:["Focus moved from output to attendance","Emphasis shifted from hours to results","Managers work fewer hours","Technology replaced evaluation"],answer:1},
+      {id:"r5",passage:"Conference early bird pricing of $299 applies before June 15th. Standard pricing of $450 applies thereafter. Group discounts of 15% apply for five or more attendees.",text:"What is the early bird deadline?",options:["June 1st","June 15th","June 30th","July 1st"],answer:1},
+      {id:"r6",passage:"Language immersion shows superior outcomes in listening and pronunciation. Critics argue immersion can initially slow reading and writing acquisition.",text:"What criticism of immersion is mentioned?",options:["Students feel isolated","It may hinder reading and writing development","Programs are too expensive","Cultural awareness is overemphasized"],answer:1},
+    ]},
+    {id:"vocabulary",title:"Part 3: Vocabulary",questions:[
+      {id:"v1",text:"The CEO made a _____ decision to restructure the entire sales department.",options:["trivial","unilateral","ambiguous","redundant"],answer:1},
+      {id:"v2",text:"Her presentation was so _____ that the entire board was immediately convinced.",options:["verbose","compelling","superfluous","tedious"],answer:1},
+      {id:"v3",text:"The new policy aims to _____ efficiency and reduce unnecessary bureaucracy.",options:["impede","expedite","exacerbate","obscure"],answer:1},
+      {id:"v4",text:"The lawyer advised the client not to sign without _____ reviewing the terms.",options:["hastily","meticulously","arbitrarily","superficially"],answer:1},
+      {id:"v5",text:"After years of research, the team produced _____ evidence supporting the theory.",options:["inconclusive","anecdotal","tangible","speculative"],answer:2},
+      {id:"v6",text:"Due to unforeseen _____, the product launch was postponed indefinitely.",options:["accolades","circumstances","milestones","frameworks"],answer:1},
+    ]},
+    {id:"error",title:"Part 4: Error Detection",questions:[
+      {id:"e1",text:"Identify the error: 'Each of the team members have submitted their individual reports on time.'",options:["Each of the team members","have submitted","their individual reports","on time"],answer:1},
+      {id:"e2",text:"Identify the error: 'Despite of the delay, the project was completed successfully.'",options:["Despite of","the delay","the project was","completed successfully"],answer:0},
+      {id:"e3",text:"Identify the error: 'All employees must to submit their timesheets before noon every Friday.'",options:["All employees must to","submit their timesheets","before noon","every Friday"],answer:0},
+      {id:"e4",text:"Identify the error: 'He has been working at this company since five years now.'",options:["He has been working","at this company","since five years","now"],answer:2},
+      {id:"e5",text:"Identify the error: 'The new regulations will effect all businesses operating in the region.'",options:["The new regulations","will effect","all businesses","operating in the region"],answer:1},
+      {id:"e6",text:"Identify the error: 'The management team are in full agreement on all major strategic decisions.'",options:["The management team are","in full agreement","on all major","No error"],answer:3},
+    ]}
+  ]
+};
+
+const DEFAULT_DEV = {
+  voice:[
+    {id:"dv1",question:"Describe a complex technical problem you have solved. Walk us through how you identified the root cause, your approach to solving it, and what you learned from the experience.",context:"Speak clearly and use technical terms where appropriate. Explain your thought process step by step. Minimum 30 seconds."},
+    {id:"dv2",question:"A production system you are responsible for goes down unexpectedly during peak hours. Walk us through your incident response process — from detection to resolution and post-mortem.",context:"Cover your immediate actions, how you communicate with stakeholders, how you diagnose and fix the issue, and how you prevent recurrence. Minimum 30 seconds."}
+  ],
+  sections:[
+    {id:"grammar",title:"Part 1: Grammar & Structure",questions:[
+      {id:"dg1",text:"The new feature _____ deployed to production last Friday.",options:["is","was","were","been"],answer:1},
+      {id:"dg2",text:"If the tests _____ passing, we would have merged the pull request.",options:["are","were","had been","would be"],answer:2},
+      {id:"dg3",text:"Neither the frontend nor the backend engineers _____ aware of the breaking change.",options:["was","were","is","has been"],answer:1},
+      {id:"dg4",text:"She recommended _____ the codebase before adding new features.",options:["refactor","to refactor","refactoring","refactored"],answer:2},
+      {id:"dg5",text:"It is critical that every pull request _____ reviewed by at least two engineers.",options:["is","be","being","been"],answer:1},
+      {id:"dg6",text:"The bug _____ to QA for verification after the fix was applied.",options:["sent","was sent","has sent","is sending"],answer:1},
+    ]},
+    {id:"reading",title:"Part 2: Reading Comprehension",questions:[
+      {id:"dr1",passage:"Continuous Integration and Continuous Deployment (CI/CD) pipelines automate the process of building, testing, and deploying code. Teams that adopt CI/CD report significantly reduced deployment times and fewer production incidents.",text:"What is a key benefit of CI/CD pipelines according to the passage?",options:["Increased manual testing requirements","Reduced deployment times and fewer incidents","More complex codebases","Higher infrastructure costs"],answer:1},
+      {id:"dr2",passage:"A code review policy memo states: All pull requests must have at least two approvals before merging. Requests open for more than 5 business days without review must be escalated to the team lead.",text:"What happens to PRs open for more than 5 days without review?",options:["They are automatically merged","They are closed","They must be escalated to the team lead","They require three approvals"],answer:2},
+      {id:"dr3",passage:"Microservices architecture breaks an application into small, independently deployable services. While this increases deployment flexibility, it also introduces challenges in service discovery, distributed tracing, and inter-service communication.",text:"What challenge does microservices architecture introduce?",options:["Reduced deployment flexibility","Simpler codebases","Challenges in service discovery and communication","Fewer moving parts to manage"],answer:2},
+      {id:"dr4",passage:"Technical debt refers to the implied cost of rework caused by choosing an easy short-term solution over a better approach that would take longer. Left unaddressed, technical debt compounds over time and slows future development.",text:"What happens to unaddressed technical debt?",options:["It resolves itself","It compounds and slows development","It improves system performance","It reduces deployment frequency"],answer:1},
+      {id:"dr5",passage:"REST APIs use HTTP methods such as GET, POST, PUT, and DELETE. A GET request retrieves data, a POST request creates a resource, a PUT request updates it, and DELETE removes it. Status codes like 200, 201, 404, and 500 indicate the outcome.",text:"Which HTTP method is used to create a new resource?",options:["GET","POST","PUT","DELETE"],answer:1},
+      {id:"dr6",passage:"Agile sprints typically last 1–4 weeks. At the end of each sprint, the team holds a retrospective to discuss what went well, what could be improved, and what action items to carry forward.",text:"What is the purpose of a sprint retrospective?",options:["To plan the next sprint's features","To discuss improvements and carry forward action items","To deploy code to production","To review the product backlog"],answer:1},
+    ]},
+    {id:"vocabulary",title:"Part 3: Technical Vocabulary",questions:[
+      {id:"dv1t",text:"A _____ is a design pattern where a single instance of a class is shared across the entire application.",options:["factory","singleton","observer","decorator"],answer:1},
+      {id:"dv2t",text:"The process of converting an object into a format that can be stored or transmitted is called _____.",options:["compilation","serialization","abstraction","polymorphism"],answer:1},
+      {id:"dv3t",text:"In version control, a _____ is a copy of the repository that allows independent development without affecting the main codebase.",options:["commit","merge","branch","tag"],answer:2},
+      {id:"dv4t",text:"A _____ test verifies that individual units of code work correctly in isolation.",options:["integration","end-to-end","unit","regression"],answer:2},
+      {id:"dv5t",text:"_____ is the practice of gradually rolling out a feature to a small subset of users before a full release.",options:["Hotfixing","Feature flagging","Canary deployment","Blue-green deployment"],answer:2},
+      {id:"dv6t",text:"An API that follows _____ constraints is stateless, meaning each request contains all the information needed to process it.",options:["SOAP","GraphQL","REST","gRPC"],answer:2},
+    ]},
+    {id:"error",title:"Part 4: Error Detection",questions:[
+      {id:"de1",text:"Identify the error: 'The developer should of reviewed the documentation before submitting the pull request.'",options:["The developer","should of reviewed","the documentation","before submitting the pull request"],answer:1},
+      {id:"de2",text:"Identify the error: 'Each of the microservices have their own database schema.'",options:["Each of the microservices","have their own","database schema","No error"],answer:1},
+      {id:"de3",text:"Identify the error: 'The API endpoint returns a 404 error when the resource cannot be found — No error.'",options:["The API endpoint","returns a 404 error","when the resource cannot be found","No error"],answer:3},
+      {id:"de4",text:"Identify the error: 'The team leaded the migration effort and completed it under budget.'",options:["The team leaded","the migration effort","and completed it","under budget"],answer:0},
+      {id:"de5",text:"Identify the error: 'Despite of the high complexity, the refactor was completed on schedule.'",options:["Despite of","the high complexity","the refactor was","completed on schedule"],answer:0},
+      {id:"de6",text:"Identify the error: 'He has been working on this codebase since three years and knows it well.'",options:["He has been working","on this codebase","since three years","and knows it well"],answer:2},
+    ]}
+  ]
+};
+
+// Get the active question set for a given exam type ('pm' or 'dev')
+function getExamData(examType){
+  const saved = loadQSets();
+  const type  = (examType==="dev") ? "dev" : "pm";
+  if(saved && saved[type]) return saved[type];
+  return type==="dev" ? DEFAULT_DEV : DEFAULT_PM;
+}
+
+const STEPS=[{type:"voice",vi:0},{type:"voice",vi:1},{type:"written",wi:0},{type:"written",wi:1},{type:"written",wi:2},{type:"written",wi:3}];
+const STEP_LABELS=["🎙 Voice 1","🎙 Voice 2","Grammar","Reading","Vocab","Error Det."];
+
+// ═══════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════
+let S={
+  name:"",examNo:"",examType:"pm",step:0,answers:{},
+  startTime:null,timerInt:null,timeLeft:900,
+  tabSw:0,awaySecs:0,awayStart:null,
+  vBlobs:[null,null],vDone:[false,false],vB64:["",""],
+  mr:null,chunks:[],isRec:false,recStep:null,recInt:null,recSecs:0
+};
+let examActive=false;
+let currentAdmin=null; // {user, role:'master'|'sub'}
+let allRows=[];
+let gradingTarget=null; // {rowId, voiceNum}
+
+// ═══════════════════════════════════════════════════
+//  TAB DETECTION
+// ═══════════════════════════════════════════════════
+document.addEventListener("visibilitychange",()=>{
+  if(!examActive)return;
+  if(document.hidden){
+    S.tabSw++;
+    S.awayStart=Date.now();
+    document.getElementById("tab-overlay").classList.remove("hidden");
+    updateCheatUI();
+  }
+});
+function returnToExam(){
+  if(S.awayStart){S.awaySecs+=Math.round((Date.now()-S.awayStart)/1000);S.awayStart=null;}
+  document.getElementById("tab-overlay").classList.add("hidden");
+  updateCheatUI();
+}
+function updateCheatUI(){
+  document.getElementById("cheat-ct").textContent=S.tabSw;
+  document.getElementById("tw-count").textContent=S.tabSw;
+  const a=S.awaySecs+(S.awayStart?Math.round((Date.now()-S.awayStart)/1000):0);
+  document.getElementById("tw-away").textContent=a>=60?Math.floor(a/60)+"m "+(a%60)+"s":a+"s";
+}
+
+// ═══════════════════════════════════════════════════
+//  START EXAM
+// ═══════════════════════════════════════════════════
+function startExam(){
+  const name=document.getElementById("inp-name").value.trim();
+  const examNo=document.getElementById("inp-exam").value.trim();
+  const errEl=document.getElementById("land-err");
+  if(!name||!examNo){errEl.textContent="Please enter both your full name and exam number.";errEl.classList.remove("hidden");return;}
+
+  // Check code exists in admin-created pool
+  const codes=loadCodes();
+  const codeEntry=codes.find(c=>c.code.toLowerCase()===examNo.toLowerCase());
+  if(!codeEntry){errEl.textContent="This exam number is not recognised. Please check the code given to you by your administrator.";errEl.classList.remove("hidden");return;}
+
+  // Check not already used
+  if(codeEntry.used){errEl.textContent="This exam number has already been used. Each code allows only one attempt.";errEl.classList.remove("hidden");return;}
+
+  errEl.classList.add("hidden");
+
+  // Register name to the code
+  codeEntry.used=true;
+  codeEntry.usedByName=name;
+  codeEntry.usedAt=new Date().toLocaleString();
+  saveCodes(codes);
+
+  const examType = codeEntry.examType || "pm";
+  S={name,examNo:codeEntry.code,examType,step:0,answers:{},startTime:Date.now(),timerInt:null,timeLeft:900,tabSw:0,awaySecs:0,awayStart:null,vBlobs:[null,null],vDone:[false,false],vB64:["",""],mr:null,chunks:[],isRec:false,recStep:null,recInt:null,recSecs:0};
+  document.getElementById("ex-name").textContent=name;
+  document.getElementById("ex-num").textContent="Exam No: "+codeEntry.code+" · "+(examType==="dev"?"💻 Developer":"📋 Project Manager");
+  examActive=true;
+  showPage("page-exam");
+  buildTabs();renderStep(0);startTimer();
+}
+
+// ═══════════════════════════════════════════════════
+//  TIMER
+// ═══════════════════════════════════════════════════
+function startTimer(){
+  clearInterval(S.timerInt);
+  S.timerInt=setInterval(()=>{
+    if(document.hidden)return;
+    S.timeLeft--;
+    if(S.timeLeft<=0){clearInterval(S.timerInt);submitExam();return;}
+    const m=Math.floor(S.timeLeft/60).toString().padStart(2,"0");
+    const sec=(S.timeLeft%60).toString().padStart(2,"0");
+    const el=document.getElementById("timer");
+    el.textContent=m+":"+sec;
+    if(S.timeLeft<=120)el.classList.add("timer-warn");
+    // Save progress every 15 seconds
+    if(S.timeLeft%15===0)saveInProgress();
+  },1000);
+}
+
+// ═══════════════════════════════════════════════════
+//  STEPS
+// ═══════════════════════════════════════════════════
+function buildTabs(){
+  document.getElementById("step-tabs").innerHTML=STEPS.map((_,i)=>
+    `<button class="stab" id="stab-${i}" onclick="jumpStep(${i})">${STEP_LABELS[i]}</button>`
+  ).join("");
+  refreshTabs();
+}
+function refreshTabs(){
+  const WS=getExamData(S.examType).sections;
+  STEPS.forEach((step,i)=>{
+    const t=document.getElementById(`stab-${i}`);if(!t)return;
+    t.classList.toggle("active",i===S.step);
+    t.classList.remove("done");
+    if(step.type==="voice"&&S.vDone[step.vi])t.classList.add("done");
+    else if(step.type==="written"&&WS[step.wi].questions.every(q=>S.answers[q.id]!==undefined))t.classList.add("done");
+  });
+}
+function renderStep(idx){
+  S.step=idx;refreshTabs();updateProg();
+  const step=STEPS[idx];
+  if(step.type==="voice")renderVoice(step.vi);
+  else renderWritten(step.wi);
+  const isFirst=idx===0,isLast=idx===STEPS.length-1;
+  document.getElementById("btn-prev").style.display=isFirst?"none":"inline-block";
+  document.getElementById("btn-next").classList.toggle("hidden",isLast);
+  document.getElementById("btn-submit").classList.toggle("hidden",!isLast);
+}
+function updateProg(){
+  const WS=getExamData(S.examType).sections;
+  const vd=S.vDone.filter(Boolean).length;
+  const wd=Object.keys(S.answers).length;
+  const tw=WS.reduce((a,s)=>a+s.questions.length,0);
+  document.getElementById("prog").style.width=Math.round((vd+wd)/(2+tw)*100)+"%";
+}
+function nextStep(){if(S.step<STEPS.length-1)renderStep(S.step+1);}
+function prevStep(){if(S.step>0)renderStep(S.step-1);}
+function jumpStep(i){renderStep(i);}
+
+// ═══════════════════════════════════════════════════
+//  VOICE — DOM-BASED RECORDER (no inline onclick)
+// ═══════════════════════════════════════════════════
+function renderVoice(vi){
+  const VQ=getExamData(S.examType).voice;
+  const vq=VQ[vi];
+  const done=S.vDone[vi];
+  const blob=S.vBlobs[vi];
+  const isRec=S.isRec&&S.recStep===vi;
+
+  // Build outer shell via innerHTML (no buttons here)
+  const container=document.getElementById("sec-container");
+  container.innerHTML=`
+    <div class="sec-label">🎙 Voice Response ${vi+1} of 2</div>
+    <div class="voice-card">
+      <div class="voice-q">${vq.question}</div>
+      <div class="voice-ctx">${vq.context}</div>
+      <div class="rec-ui" id="rec-ui-inner"></div>
+    </div>`;
+
+  const ui=document.getElementById("rec-ui-inner");
+
+  if(done){
+    // ── DONE STATE ──
+    const badge=document.createElement("div");
+    badge.className="voice-done-badge";
+    badge.textContent="✓ Voice response recorded and accepted";
+    const reBtn=document.createElement("button");
+    reBtn.className="btn-rerecord";
+    reBtn.textContent="🔄 Re-record";
+    reBtn.addEventListener("click",()=>reRecord(vi));
+    ui.appendChild(badge);
+    ui.appendChild(reBtn);
+
+  } else if(blob&&!isRec){
+    // ── PLAYBACK / ACCEPT STATE ──
+    const hint=document.createElement("p");
+    hint.style.cssText="font-size:.8rem;color:var(--muted);text-align:center;";
+    hint.textContent="Listen to your recording, then accept or re-record.";
+    const aud=document.createElement("audio");
+    aud.className="audio-preview";
+    aud.controls=true;
+    aud.src=URL.createObjectURL(blob);
+    const row=document.createElement("div");
+    row.style.cssText="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;";
+    const accBtn=document.createElement("button");
+    accBtn.className="accept-btn";
+    accBtn.textContent="✓ Accept Recording";
+    accBtn.addEventListener("click",()=>acceptRec(vi));
+    const reBtn=document.createElement("button");
+    reBtn.className="btn-rerecord";
+    reBtn.textContent="🔄 Re-record";
+    reBtn.addEventListener("click",()=>reRecord(vi));
+    row.appendChild(accBtn);
+    row.appendChild(reBtn);
+    ui.appendChild(hint);
+    ui.appendChild(aud);
+    ui.appendChild(row);
+
+  } else if(isRec){
+    // ── RECORDING STATE ──
+    const waveDiv=document.createElement("div");
+    waveDiv.className="waveform";
+    for(let i=0;i<8;i++){const s=document.createElement("span");waveDiv.appendChild(s);}
+    const timerDiv=document.createElement("div");
+    timerDiv.className="rec-time-disp";
+    timerDiv.id=`rtd-${vi}`;
+    timerDiv.textContent="0:00";
+    const wrap=document.createElement("div");
+    wrap.className="rec-btn-wrap";
+    const ring=document.createElement("div");
+    ring.className="rec-ring";
+    const stopBtn=document.createElement("button");
+    stopBtn.className="rec-btn recording";
+    stopBtn.textContent="⏹";
+    stopBtn.addEventListener("click",()=>stopRec(vi));
+    wrap.appendChild(ring);
+    wrap.appendChild(stopBtn);
+    const statusTxt=document.createElement("div");
+    statusTxt.className="rec-status-txt live";
+    statusTxt.textContent="● Recording in progress — click ⏹ to stop";
+    const minNote=document.createElement("div");
+    minNote.className="rec-min-note";
+    minNote.textContent="Minimum 30 seconds required";
+    ui.appendChild(waveDiv);
+    ui.appendChild(timerDiv);
+    ui.appendChild(wrap);
+    ui.appendChild(statusTxt);
+    ui.appendChild(minNote);
+
+  } else {
+    // ── IDLE STATE ──
+    const micBtn=document.createElement("button");
+    micBtn.className="rec-btn idle";
+    micBtn.textContent="🎙";
+    micBtn.type="button";
+    micBtn.addEventListener("click",()=>{
+      startRec(vi);
+    });
+    const statusTxt=document.createElement("div");
+    statusTxt.className="rec-status-txt";
+    statusTxt.textContent="Click the microphone to begin recording";
+    const minNote=document.createElement("div");
+    minNote.className="rec-min-note";
+    minNote.textContent="Minimum 30 seconds required";
+    const warnNote=document.createElement("div");
+    warnNote.className="rec-warn-note";
+    warnNote.textContent="⚠ Voice response is required";
+    ui.appendChild(micBtn);
+    ui.appendChild(statusTxt);
+    ui.appendChild(minNote);
+    ui.appendChild(warnNote);
+  }
+}
+
+async function startRec(vi){
+  if(S.isRec){alert("Already recording.");return;}
+  try{
+    const stream=await navigator.mediaDevices.getUserMedia({audio:true,video:false});
+    S.chunks=[];
+    // Pick best supported format
+    const mimeType=MediaRecorder.isTypeSupported("audio/webm;codecs=opus")?"audio/webm;codecs=opus":
+                   MediaRecorder.isTypeSupported("audio/webm")?"audio/webm":
+                   MediaRecorder.isTypeSupported("audio/ogg")?"audio/ogg":"";
+    const opts=mimeType?{mimeType}:{};
+    S.mr=new MediaRecorder(stream,opts);
+    S.mr.ondataavailable=e=>{if(e.data&&e.data.size>0)S.chunks.push(e.data);};
+    S.mr.onstop=()=>{
+      const type=S.mr.mimeType||"audio/webm";
+      const blob=new Blob(S.chunks,{type});
+      S.vBlobs[vi]=blob;
+      stream.getTracks().forEach(t=>t.stop());
+      S.isRec=false;S.recStep=null;
+      clearInterval(S.recInt);
+      renderVoice(vi);
+    };
+    S.mr.start(250);
+    S.isRec=true;S.recStep=vi;S.recSecs=0;
+    S.recInt=setInterval(()=>{
+      S.recSecs++;
+      const el=document.getElementById(`rtd-${vi}`);
+      if(el)el.textContent=Math.floor(S.recSecs/60)+":"+(S.recSecs%60).toString().padStart(2,"0");
+    },1000);
+    renderVoice(vi);
+  }catch(e){
+    alert("Microphone access was denied or is unavailable.\n\nTo fix: click the camera/lock icon in your browser's address bar and allow microphone access, then refresh the page.");
+  }
+}
+
+function stopRec(vi){
+  if(!S.mr||!S.isRec)return;
+  if(S.recSecs<30){alert("Please record for at least 30 seconds before stopping.");return;}
+  S.mr.stop();
+}
+
+function reRecord(vi){
+  if(S.isRec&&S.recStep===vi){S.mr&&S.mr.stop();return;}
+  S.vBlobs[vi]=null;S.vDone[vi]=false;S.vB64[vi]="";
+  renderVoice(vi);refreshTabs();
+}
+
+function acceptRec(vi){
+  const blob=S.vBlobs[vi];if(!blob)return;
+  const reader=new FileReader();
+  reader.onloadend=()=>{
+    S.vB64[vi]=reader.result;
+    S.vDone[vi]=true;
+    saveInProgress();
+    renderVoice(vi);refreshTabs();updateProg();
+    setTimeout(()=>{if(S.step<STEPS.length-1)renderStep(S.step+1);},500);
+  };
+  reader.readAsDataURL(blob);
+}
+
+// ═══════════════════════════════════════════════════
+//  WRITTEN QUESTIONS
+// ═══════════════════════════════════════════════════
+function renderWritten(wi){
+  const WS=getExamData(S.examType).sections;
+  const sec=WS[wi];
+  const off=WS.slice(0,wi).reduce((a,s)=>a+s.questions.length,0);
+  let html=`<div class="sec-label">${sec.title}</div>`;
+  sec.questions.forEach((q,qi)=>{
+    html+=`<div class="q-card"><div class="q-num">Question ${off+qi+1}</div>`;
+    if(q.passage)html+=`<div class="q-passage">${q.passage}</div>`;
+    html+=`<div class="q-text">${q.text}</div><div class="opts">`;
+    q.options.forEach((opt,oi)=>{
+      const chk=S.answers[q.id]===oi?"checked":"";
+      const sel=S.answers[q.id]===oi?" selected":"";
+      html+=`<label class="opt-lbl${sel}" id="ol-${q.id}-${oi}"><input type="radio" name="${q.id}" value="${oi}" ${chk} onchange="recAns('${q.id}',${oi})"><span>${String.fromCharCode(65+oi)}. ${opt}</span></label>`;
+    });
+    html+=`</div></div>`;
+  });
+  document.getElementById("sec-container").innerHTML=html;
+}
+
+function recAns(qid,oi){
+  S.answers[qid]=oi;
+  const WS=getExamData(S.examType).sections;
+  const sec=WS.find(s=>s.questions.some(q=>q.id===qid));
+  if(sec){const q=sec.questions.find(q=>q.id===qid);if(q)q.options.forEach((_,i)=>{const l=document.getElementById(`ol-${qid}-${i}`);if(l)l.classList.toggle("selected",i===oi);});}
+  updateProg();refreshTabs();
+  saveInProgress();
+}
+
+// ═══════════════════════════════════════════════════
+//  SCORING
+// ═══════════════════════════════════════════════════
+function calcWritten(){
+  const WS=getExamData(S.examType).sections;
+  const sc={};let tot=0;
+  WS.forEach(s=>{
+    let c=0;s.questions.forEach(q=>{if(S.answers[q.id]===q.answer){c++;tot++;}});
+    sc[s.id]={c,t:s.questions.length,pct:Math.round(c/s.questions.length*100)};
+  });
+  const allQ=WS.reduce((a,s)=>a+s.questions.length,0);
+  return{sc,tot,allQ,pct:Math.round(tot/allQ*100)};
+}
+function getLevel(p){if(p>=90)return"C2 — Mastery";if(p>=80)return"C1 — Advanced";if(p>=70)return"B2 — Upper Intermediate";if(p>=60)return"B1 — Intermediate";if(p>=45)return"A2 — Elementary";return"A1 — Beginner";}
+function getRisk(sw,a){if(sw>=5||a>=120)return"HIGH";if(sw>=2||a>=30)return"MEDIUM";return"LOW";}
+function calcFinal(writtenPct,v1und,v1cnt,v2und,v2cnt){
+  const writtenScore=writtenPct*0.8;
+  const voice1=(v1und!==null&&v1cnt!==null)?((v1und+v1cnt)/20*10):null;
+  const voice2=(v2und!==null&&v2cnt!==null)?((v2und+v2cnt)/20*10):null;
+  const voiceScore=(voice1!==null&&voice2!==null)?((voice1+voice2)/2):null;
+  const final=voiceScore!==null?Math.round(writtenScore+voiceScore):null;
+  return{writtenScore,voiceScore,final};
+}
+
+// ═══════════════════════════════════════════════════
+//  SUBMIT
+// ═══════════════════════════════════════════════════
+function submitExam(){
+  clearInterval(S.timerInt);
+  if(S.isRec&&S.mr)try{S.mr.stop();}catch(e){}
+  examActive=false;
+  clearInProgress(); // remove saved state — exam is done
+  const{sc,tot,allQ,pct}=calcWritten();
+  const level=getLevel(pct);
+  const used=900-S.timeLeft;
+  const timeStr=Math.floor(used/60)+"m "+(used%60)+"s";
+  const away=S.awaySecs;
+  const awayStr=away>=60?Math.floor(away/60)+"m "+(away%60)+"s":away+"s";
+  const risk=getRisk(S.tabSw,away);
+  const now=new Date();
+  const rec={
+    id:Date.now(),name:S.name,examNo:S.examNo,examType:S.examType,
+    writtenPct:pct,level,
+    grammar:sc.grammar.pct,reading:sc.reading.pct,
+    vocabulary:sc.vocabulary.pct,error:sc.error.pct,
+    correct:tot,total:allQ,timeUsed:timeStr,
+    tabSw:S.tabSw,awaySecs:away,risk,
+    v1Done:S.vDone[0],v2Done:S.vDone[1],
+    v1und:null,v1cnt:null,v1grader:null,v1gradedAt:null,
+    v2und:null,v2cnt:null,v2grader:null,v2gradedAt:null,
+    finalScore:null,
+    date:now.toLocaleString(),ts:now.getTime()
+  };
+  const db=loadDB();db.push(rec);saveDB(db);
+  const usedL=loadUsed();usedL.push(S.examNo.toLowerCase());saveUsed(usedL);
+  if(S.vB64[0]||S.vB64[1]){
+    const vx=loadVoices();
+    if(S.vB64[0])vx[S.examNo+"_v1"]=S.vB64[0];
+    if(S.vB64[1])vx[S.examNo+"_v2"]=S.vB64[1];
+    saveVoices(vx);
+  }
+  // Results page
+  document.getElementById("res-examno-display").textContent=S.examNo;
+  document.getElementById("res-name").textContent=S.name+"  ·  Exam: "+S.examNo;
+  document.getElementById("res-score").textContent=pct;
+  document.getElementById("res-level").textContent=level;
+  document.getElementById("r-gr").textContent=sc.grammar.c+"/"+sc.grammar.t+" ("+sc.grammar.pct+"%)";
+  document.getElementById("r-rd").textContent=sc.reading.c+"/"+sc.reading.t+" ("+sc.reading.pct+"%)";
+  document.getElementById("r-vc").textContent=sc.vocabulary.c+"/"+sc.vocabulary.t+" ("+sc.vocabulary.pct+"%)";
+  document.getElementById("r-er").textContent=sc.error.c+"/"+sc.error.t+" ("+sc.error.pct+"%)";
+  document.getElementById("r-ws").textContent=Math.round(pct*.8)+" pts";
+  document.getElementById("r-vs").textContent="Pending voice grading";
+  document.getElementById("r-fs").textContent="Pending voice grading";
+  document.getElementById("r-tm").textContent=timeStr;
+  document.getElementById("r-v1").textContent=S.vDone[0]?"✓ Recorded & Saved":"Not completed";
+  document.getElementById("r-v2").textContent=S.vDone[1]?"✓ Recorded & Saved":"Not completed";
+  document.getElementById("r-date").textContent=now.toLocaleString();
+  document.getElementById("r-sw").textContent=S.tabSw;
+  document.getElementById("r-aw").textContent=awayStr;
+  document.getElementById("r-rk").textContent=risk;
+  document.getElementById("r-rk").style.color=risk==="HIGH"?"#e74c3c":risk==="MEDIUM"?"#e67e22":"#2A7A5A";
+  // print copies
+  document.getElementById("r-sw-p").textContent=S.tabSw;
+  document.getElementById("r-aw-p").textContent=awayStr;
+  document.getElementById("r-rk-p").textContent=risk;
+  showPage("page-results");
+}
+
+// ═══════════════════════════════════════════════════
+//  ADMIN LOGIN
+// ═══════════════════════════════════════════════════
+function showLogin(){
+  document.getElementById("login-user").value="";
+  document.getElementById("login-pass").value="";
+  document.getElementById("login-err").classList.add("hidden");
+  document.getElementById("login-modal").classList.remove("hidden");
+}
+function closeLogin(){document.getElementById("login-modal").classList.add("hidden");}
+
+function doLogin(){
+  const u=document.getElementById("login-user").value.trim();
+  const p=document.getElementById("login-pass").value;
+  const errEl=document.getElementById("login-err");
+  const creds=loadCreds();
+  if(u===creds.master.user&&p===creds.master.pass){
+    currentAdmin={user:u,role:"master"};
+    closeLogin();showPage("page-admin");renderAdmin();
+  } else {
+    const sub=creds.subs.find(s=>s.user===u&&s.pass===p);
+    if(sub){
+      currentAdmin={user:u,role:"sub"};
+      closeLogin();showPage("page-admin");renderAdmin();
+    } else {
+      errEl.textContent="Invalid username or password.";errEl.classList.remove("hidden");
+    }
+  }
+}
+function logout(){currentAdmin=null;examActive=false;showPage("page-landing");}
+
+// ═══════════════════════════════════════════════════
+//  ADMIN RENDER
+// ═══════════════════════════════════════════════════
+function renderAdmin(){
+  const isMaster=currentAdmin.role==="master";
+  document.getElementById("admin-welcome").textContent="Logged in as: "+currentAdmin.user;
+  document.getElementById("role-badge").textContent=isMaster?"⭐ Master Admin":"Sub-Admin";
+  document.getElementById("role-badge").className="admin-role-badge "+(isMaster?"role-master":"role-sub");
+  // Show/hide credentials tab
+  const credTab=document.getElementById("atab-credentials");
+  credTab.style.display=isMaster?"inline-block":"none";
+  document.getElementById("del-col-hdr").textContent=isMaster?"Delete":"";
+  showAdminTab("submissions");
+}
+
+function showAdminTab(tab){
+  ["submissions","codes","questions","credentials"].forEach(t=>{
+    document.getElementById("admin-tab-"+t)?.classList.toggle("hidden",t!==tab);
+    document.getElementById("atab-"+t)?.classList.toggle("active",t===tab);
+  });
+  if(tab==="submissions")renderTable();
+  if(tab==="codes")renderCodesTab();
+  if(tab==="questions"){currentQTab="pm";renderQEditor("pm");}
+  if(tab==="credentials")renderCredPanel();
+}
+
+function renderTable(){
+  allRows=loadDB();
+  const today=new Date().toDateString();
+  const fullyGraded=allRows.filter(r=>r.v1und!==null&&r.v2und!==null).length;
+  const flagged=allRows.filter(r=>r.risk!=="LOW").length;
+  const scores=allRows.filter(r=>r.finalScore!==null).map(r=>r.finalScore);
+  document.getElementById("st-total").textContent=allRows.length;
+  document.getElementById("st-avg").textContent=scores.length?Math.round(scores.reduce((a,b)=>a+b,0)/scores.length)+"%":"—";
+  document.getElementById("st-pass").textContent=allRows.filter(r=>(r.finalScore||r.writtenPct)>=70).length;
+  document.getElementById("st-today").textContent=allRows.filter(r=>new Date(r.ts).toDateString()===today).length;
+  document.getElementById("st-flag").textContent=flagged;
+  document.getElementById("st-graded").textContent=fullyGraded;
+  filterTable();
+}
+
+function filterTable(){
+  allRows=loadDB();
+  const q=(document.getElementById("admin-search")?.value||"").toLowerCase();
+  const rows=[...allRows].sort((a,b)=>b.ts-a.ts);
+  renderRows(q?rows.filter(r=>r.name.toLowerCase().includes(q)||r.examNo.toLowerCase().includes(q)):rows);
+}
+
+function renderRows(rows){
+  document.getElementById("admin-empty").classList.toggle("hidden",rows.length>0);
+  const vx=loadVoices();
+  const isMaster=currentAdmin?.role==="master";
+  document.getElementById("admin-tbody").innerHTML=rows.map((r,i)=>{
+    const wPct=r.writtenPct;
+    const{voiceScore,final}=calcFinal(wPct,r.v1und,r.v1cnt,r.v2und,r.v2cnt);
+    const finalDisp=final!==null?final+"%":"Pending";
+    let bc="b-navy";if((final||wPct)>=70)bc="b-green";else if((final||wPct)<50)bc="b-red";
+    const rCls=r.risk==="HIGH"?"b-red":r.risk==="MEDIUM"?"b-warn":"b-green";
+    const aw=(r.awaySecs||0);const awStr=aw>=60?Math.floor(aw/60)+"m "+(aw%60)+"s":aw+"s";
+    const v1key=r.examNo+"_v1",v2key=r.examNo+"_v2";
+    const v1Audio=vx[v1key]?`<button class="icon-btn play-btn" onclick="playAudio('${v1key}','Voice 1 — ${r.name}')">▶ Play</button>`:`<span style="color:var(--muted);font-size:.72rem;">${r.v1Done?"No audio":"—"}</span>`;
+    const v2Audio=vx[v2key]?`<button class="icon-btn play-btn" onclick="playAudio('${v2key}','Voice 2 — ${r.name}')">▶ Play</button>`:`<span style="color:var(--muted);font-size:.72rem;">${r.v2Done?"No audio":"—"}</span>`;
+    const v1Grade=r.v1und!==null?`<div style="font-size:.75rem;line-height:1.4"><b>${r.v1und}/10</b> clarity<br><b>${r.v1cnt}/10</b> content<br><span class="graded-info">by ${r.v1grader}</span></div>`:
+      `<button class="icon-btn grade-btn" onclick="openGrade(${r.id},1)">Grade</button>`;
+    const v2Grade=r.v2und!==null?`<div style="font-size:.75rem;line-height:1.4"><b>${r.v2und}/10</b> clarity<br><b>${r.v2cnt}/10</b> content<br><span class="graded-info">by ${r.v2grader}</span></div>`:
+      `<button class="icon-btn grade-btn" onclick="openGrade(${r.id},2)">Grade</button>`;
+    const delBtn=isMaster?`<button class="icon-btn del-btn" onclick="confirmDelete(${r.id},'${r.name.replace(/'/g,"\\'")}')">Delete</button>`:"";
+    return`<tr>
+      <td style="color:var(--muted)">${i+1}</td>
+      <td><strong>${r.name}</strong></td>
+      <td><code style="font-size:.74rem;background:var(--cream);padding:2px 5px;border-radius:4px">${r.examNo}</code></td>
+      <td><span class="badge ${r.examType==="dev"?"b-navy":"b-gold"}">${r.examType==="dev"?"💻 Dev":"📋 PM"}</span></td>
+      <td>${wPct}%</td>
+      <td>${voiceScore!==null?voiceScore.toFixed(1)+"%":"Pending"}</td>
+      <td><strong>${finalDisp}</strong> <span class="badge ${bc}" style="vertical-align:middle;">${getLevel(final||wPct).split("—")[0].trim()}</span></td>
+      <td style="font-size:.74rem;">${getLevel(final||wPct)}</td>
+      <td>${r.grammar}%</td><td>${r.reading}%</td><td>${r.vocabulary}%</td><td>${r.error}%</td>
+      <td class="${(r.tabSw||0)>=2?"cheat-flag":""}">${r.tabSw||0}</td>
+      <td class="${aw>=30?"cheat-flag":""}">${awStr}</td>
+      <td><span class="badge ${rCls}">${r.risk}</span></td>
+      <td>${v1Audio}</td><td>${v1Grade}</td>
+      <td>${v2Audio}</td><td>${v2Grade}</td>
+      <td style="font-size:.72rem;color:var(--muted)">${r.date}</td>
+      <td>${delBtn}</td>
+    </tr>`;
+  }).join("");
+}
+
+// ═══════════════════════════════════════════════════
+//  GRADING
+// ═══════════════════════════════════════════════════
+function openGrade(rowId,vNum){
+  gradingTarget={rowId,vNum};
+  const db=loadDB();
+  const row=db.find(r=>r.id===rowId);
+  if(!row)return;
+  const vx=loadVoices();
+  const key=row.examNo+"_v"+vNum;
+  // Populate clean fields
+  document.getElementById("gm-candidate").textContent=row.name+" ("+row.examNo+")";
+  document.getElementById("gm-vnum").textContent=vNum;
+  const vqList=getExamData(row.examType||"pm").voice;
+  document.getElementById("gm-question").textContent=vqList[vNum-1].question;
+  const aud=document.getElementById("gm-audio");
+  if(vx[key]){aud.src=vx[key];aud.style.display="block";}
+  else{aud.style.display="none";}
+  // Pre-fill existing grade if re-grading
+  const existUnd=vNum===1?row.v1und:row.v2und;
+  const existCnt=vNum===1?row.v1cnt:row.v2cnt;
+  const uVal=existUnd!==null?existUnd:5;
+  const cVal=existCnt!==null?existCnt:5;
+  document.getElementById("und-slider").value=uVal;
+  document.getElementById("cnt-slider").value=cVal;
+  document.getElementById("und-val").textContent=uVal;
+  document.getElementById("cnt-val").textContent=cVal;
+  document.getElementById("gm-pct").textContent=((uVal+cVal)/20*10).toFixed(2)+"%";
+  document.getElementById("grader-name-input").value=currentAdmin.user;
+  document.getElementById("grade-err").classList.add("hidden");
+  document.getElementById("grade-modal").classList.remove("hidden");
+}
+
+function updateGradeCalc(){
+  const u=+document.getElementById("und-slider").value;
+  const c=+document.getElementById("cnt-slider").value;
+  document.getElementById("und-val").textContent=u;
+  document.getElementById("cnt-val").textContent=c;
+  document.getElementById("gm-pct").textContent=((u+c)/20*10).toFixed(2)+"%";
+}
+
+function submitGrade(){
+  if(!gradingTarget)return;
+  const u=+document.getElementById("und-slider").value;
+  const c=+document.getElementById("cnt-slider").value;
+  const grader=currentAdmin.user;
+  const db=loadDB();
+  const idx=db.findIndex(r=>r.id===gradingTarget.rowId);
+  if(idx===-1)return;
+  const vn=gradingTarget.vNum;
+  if(vn===1){db[idx].v1und=u;db[idx].v1cnt=c;db[idx].v1grader=grader;db[idx].v1gradedAt=new Date().toLocaleString();}
+  else{db[idx].v2und=u;db[idx].v2cnt=c;db[idx].v2grader=grader;db[idx].v2gradedAt=new Date().toLocaleString();}
+  // Recalc final if both graded
+  if(db[idx].v1und!==null&&db[idx].v2und!==null){
+    const{final}=calcFinal(db[idx].writtenPct,db[idx].v1und,db[idx].v1cnt,db[idx].v2und,db[idx].v2cnt);
+    db[idx].finalScore=final;
+    db[idx].level=getLevel(final);
+  }
+  saveDB(db);
+  closeGradeModal();
+  renderTable();
+}
+function closeGradeModal(){
+  document.getElementById("grade-modal").classList.add("hidden");
+  document.getElementById("gm-audio").pause();
+  document.getElementById("gm-audio").src="";
+  gradingTarget=null;
+}
+
+// ═══════════════════════════════════════════════════
+//  DELETE (password-protected)
+// ═══════════════════════════════════════════════════
+let pendingDeleteId   = null;   // submission id
+let pendingDeleteCode = null;   // exam code string
+
+function confirmDelete(id, name){
+  pendingDeleteId   = id;
+  pendingDeleteCode = null;
+  document.getElementById("confirm-title").textContent   = "Delete Submission";
+  document.getElementById("confirm-msg").textContent     = `You are about to permanently delete the exam submission for "${name}".`;
+  document.getElementById("confirm-cascade-note").textContent =
+    "This will also delete: both voice recordings and the associated exam code. The code cannot be reused.";
+  _openConfirmModal();
+}
+
+function confirmDeleteCode(code, hasSubmission){
+  pendingDeleteCode = code;
+  pendingDeleteId   = null;
+  document.getElementById("confirm-title").textContent = "Delete Exam Code";
+  document.getElementById("confirm-msg").textContent   = `You are about to permanently delete exam code "${code}".`;
+  document.getElementById("confirm-cascade-note").textContent = hasSubmission
+    ? "This code has been used. Deleting it will also delete the linked exam submission and voice recordings."
+    : "This code has not been used yet and will be removed from the available pool.";
+  _openConfirmModal();
+}
+
+function _openConfirmModal(){
+  document.getElementById("confirm-pass").value = "";
+  document.getElementById("confirm-pass-err").classList.add("hidden");
+  document.getElementById("confirm-modal").classList.remove("hidden");
+  setTimeout(()=>document.getElementById("confirm-pass").focus(), 80);
+}
+
+function closeConfirm(){
+  pendingDeleteId   = null;
+  pendingDeleteCode = null;
+  document.getElementById("confirm-modal").classList.add("hidden");
+}
+
+function _verifyAdminPass(){
+  const entered = document.getElementById("confirm-pass").value;
+  const creds   = loadCreds();
+  // Accept master password always; if sub-admin somehow triggered this, check their pass too
+  const sub = creds.subs.find(s => s.user === currentAdmin.user);
+  const ok  = entered === creds.master.pass || (sub && entered === sub.pass);
+  if(!ok){
+    const e = document.getElementById("confirm-pass-err");
+    e.textContent = "Incorrect password. Please try again.";
+    e.classList.remove("hidden");
+    document.getElementById("confirm-pass").value = "";
+    document.getElementById("confirm-pass").focus();
+  }
+  return ok;
+}
+
+function _deleteSubmissionById(id){
+  const allRows = loadDB();
+  const row     = allRows.find(r => r.id === id);
+  saveDB(allRows.filter(r => r.id !== id));
+  if(row){
+    // voices
+    const vx = loadVoices();
+    delete vx[row.examNo + "_v1"];
+    delete vx[row.examNo + "_v2"];
+    saveVoices(vx);
+    // exam code
+    saveCodes(loadCodes().filter(c => c.code.toLowerCase() !== row.examNo.toLowerCase()));
+  }
+}
+
+function _deleteCodeByCode(code){
+  // delete submission linked to this code (if any)
+  const allRows = loadDB();
+  const row     = allRows.find(r => r.examNo.toLowerCase() === code.toLowerCase());
+  if(row){
+    saveDB(allRows.filter(r => r.id !== row.id));
+    const vx = loadVoices();
+    delete vx[row.examNo + "_v1"];
+    delete vx[row.examNo + "_v2"];
+    saveVoices(vx);
+  } else {
+    // no submission, just remove code
+  }
+  saveCodes(loadCodes().filter(c => c.code.toLowerCase() !== code.toLowerCase()));
+}
+
+// Wire confirm button (once, on DOMContentLoaded equivalent — script runs after DOM)
+document.getElementById("confirm-ok-btn").addEventListener("click", function(){
+  if(!_verifyAdminPass()) return;
+  if(pendingDeleteId !== null){
+    _deleteSubmissionById(pendingDeleteId);
+    closeConfirm();
+    renderTable();
+  } else if(pendingDeleteCode !== null){
+    _deleteCodeByCode(pendingDeleteCode);
+    closeConfirm();
+    // Refresh whichever panel is currently visible
+    renderCodesTable();
+    if(!document.getElementById("admin-tab-submissions").classList.contains("hidden")) renderTable();
+  }
+});
+
+document.getElementById("confirm-cancel-btn").addEventListener("click", closeConfirm);
+
+// Allow Enter key in password field
+document.getElementById("confirm-pass").addEventListener("keydown", function(e){
+  if(e.key === "Enter") document.getElementById("confirm-ok-btn").click();
+});
+
+// ═══════════════════════════════════════════════════
+//  EXAM CODES
+// ═══════════════════════════════════════════════════
+function renderCodesTab(){
+  const isMaster=currentAdmin?.role==="master";
+  const createSection=document.getElementById("codes-create-section");
+  if(createSection)createSection.style.display=isMaster?"block":"none";
+  document.getElementById("codes-del-hdr").textContent=isMaster?"Delete":"";
+
+  // Wire search
+  const searchEl=document.getElementById("codes-search");
+  if(searchEl){
+    const fresh=searchEl.cloneNode(true);
+    searchEl.parentNode.replaceChild(fresh,searchEl);
+    fresh.addEventListener("input",renderCodesTable);
+  }
+
+  // Attach create button listener (remove old to avoid duplicates)
+  const createBtn=document.getElementById("codes-create-btn");
+  if(createBtn){
+    const fresh=createBtn.cloneNode(true);
+    createBtn.parentNode.replaceChild(fresh,createBtn);
+    fresh.addEventListener("click",createCode);
+  }
+  const genBtn=document.getElementById("codes-gen-btn");
+  if(genBtn){
+    const fresh=genBtn.cloneNode(true);
+    genBtn.parentNode.replaceChild(fresh,genBtn);
+    fresh.addEventListener("click",generateRandomCode);
+  }
+  renderCodesTable();
+}
+
+function renderCodesTable(){
+  const codes=loadCodes();
+  const q=(document.getElementById("codes-search")?.value||"").toLowerCase();
+  const filtered=q?codes.filter(c=>c.code.toLowerCase().includes(q)||(c.label||"").toLowerCase().includes(q)):codes;
+
+  document.getElementById("codes-total").textContent=codes.length;
+  document.getElementById("codes-unused").textContent=codes.filter(c=>!c.used).length;
+  document.getElementById("codes-used").textContent=codes.filter(c=>c.used).length;
+
+  const isMaster=currentAdmin?.role==="master";
+  const tbody=document.getElementById("codes-tbody");
+  const empty=document.getElementById("codes-empty");
+
+  // Clear
+  while(tbody.firstChild)tbody.removeChild(tbody.firstChild);
+
+  if(!filtered.length){empty.classList.remove("hidden");return;}
+  empty.classList.add("hidden");
+
+  filtered.forEach((c,i)=>{
+    const tr=document.createElement("tr");
+
+    // # 
+    const tdNum=document.createElement("td");
+    tdNum.style.color="var(--muted)";tdNum.textContent=i+1;tr.appendChild(tdNum);
+
+    // Code
+    const tdCode=document.createElement("td");
+    const code=document.createElement("code");
+    code.style.cssText="font-size:.82rem;background:var(--cream);padding:2px 7px;border-radius:4px;font-weight:600;letter-spacing:.06em;";
+    code.textContent=c.code;tdCode.appendChild(code);tr.appendChild(tdCode);
+
+    // Type
+    const tdType=document.createElement("td");
+    const typeBadge=document.createElement("span");
+    typeBadge.className="badge "+(c.examType==="dev"?"b-navy":"b-gold");
+    typeBadge.textContent=c.examType==="dev"?"💻 Developer":"📋 Project Mgr";
+    tdType.appendChild(typeBadge);tr.appendChild(tdType);
+
+    // Label
+    const tdLabel=document.createElement("td");
+    tdLabel.style.cssText="color:var(--muted);font-size:.8rem;";
+    tdLabel.textContent=c.label||"—";tr.appendChild(tdLabel);
+
+    // Status
+    const tdStatus=document.createElement("td");
+    const badge=document.createElement("span");
+    badge.className="badge "+(c.used?"b-navy":"b-green");
+    badge.textContent=c.used?"Used":"Available";
+    tdStatus.appendChild(badge);tr.appendChild(tdStatus);
+
+    // Registered To
+    const tdName=document.createElement("td");
+    tdName.style.fontSize=".8rem";
+    tdName.textContent=c.usedByName||"—";tr.appendChild(tdName);
+
+    // Used At
+    const tdUsedAt=document.createElement("td");
+    tdUsedAt.style.cssText="font-size:.75rem;color:var(--muted);";
+    tdUsedAt.textContent=c.usedAt||"—";tr.appendChild(tdUsedAt);
+
+    // Created By
+    const tdCreatedBy=document.createElement("td");
+    tdCreatedBy.style.cssText="font-size:.75rem;color:var(--muted);";
+    tdCreatedBy.textContent=c.createdBy||"—";tr.appendChild(tdCreatedBy);
+
+    // Created At
+    const tdCreatedAt=document.createElement("td");
+    tdCreatedAt.style.cssText="font-size:.75rem;color:var(--muted);";
+    tdCreatedAt.textContent=c.createdAt||"—";tr.appendChild(tdCreatedAt);
+
+    // Delete button
+    const tdDel=document.createElement("td");
+    if(isMaster){
+      const btn=document.createElement("button");
+      btn.className="icon-btn del-btn";
+      btn.textContent="Delete";
+      btn.addEventListener("click",()=>{
+        const hasSubmission=!!loadDB().find(r=>r.examNo.toLowerCase()===c.code.toLowerCase());
+        confirmDeleteCode(c.code, hasSubmission);
+      });
+      tdDel.appendChild(btn);
+    }
+    tr.appendChild(tdDel);
+    tbody.appendChild(tr);
+  });
+}
+
+function createCode(){
+  const val=document.getElementById("new-code-val").value.trim().toUpperCase();
+  const label=document.getElementById("new-code-label").value.trim();
+  const examType=document.getElementById("new-code-type")?.value||"pm";
+  const msg=document.getElementById("codes-msg");
+  if(!val){msg.textContent="Please enter an exam code.";msg.style.color="var(--danger)";return;}
+  const codes=loadCodes();
+  if(codes.find(c=>c.code.toLowerCase()===val.toLowerCase())){
+    msg.textContent="This code already exists. Please use a different code.";msg.style.color="var(--danger)";return;
+  }
+  codes.push({
+    code:val,label:label||"",examType,
+    createdBy:currentAdmin.user,
+    createdAt:new Date().toLocaleString(),
+    used:false,usedByName:null,usedAt:null
+  });
+  saveCodes(codes);
+  document.getElementById("new-code-val").value="";
+  document.getElementById("new-code-label").value="";
+  msg.textContent="✓ Code \""+val+"\" created ("+( examType==="dev"?"Developer":"Project Manager")+").";
+  msg.style.color="var(--success)";
+  setTimeout(()=>{msg.textContent="";},3000);
+  renderCodesTable();
+}
+
+function generateRandomCode(){
+  const year=new Date().getFullYear();
+  const rand=Math.floor(Math.random()*90000)+10000;
+  document.getElementById("new-code-val").value="MA-"+year+"-"+rand;
+  document.getElementById("new-code-val").focus();
+}
+
+function deleteCode(code){
+  _deleteCodeByCode(code);
+  renderCodesTable();
+}
+
+// ═══════════════════════════════════════════════════
+//  QUESTION EDITOR
+// ═══════════════════════════════════════════════════
+let currentQTab = "pm";
+
+function switchQTab(type){
+  currentQTab=type;
+  document.getElementById("qtab-pm").classList.toggle("active",type==="pm");
+  document.getElementById("qtab-dev").classList.toggle("active",type==="dev");
+  renderQEditor(type);
+}
+
+function renderQEditor(type){
+  const data = JSON.parse(JSON.stringify(getExamData(type))); // deep clone
+  const container = document.getElementById("q-editor-container");
+  container.innerHTML = "";
+
+  // Save + Reset bar
+  const saveBar = document.createElement("div");
+  saveBar.className = "q-save-bar";
+  const resetBtn = document.createElement("button");
+  resetBtn.className = "btn-q-reset";
+  resetBtn.textContent = "↺ Reset to Default";
+  resetBtn.addEventListener("click", ()=>resetQSet(type));
+  const saveBtn = document.createElement("button");
+  saveBtn.className = "btn-q-save";
+  saveBtn.textContent = "💾 Save All Changes";
+  saveBtn.addEventListener("click", ()=>saveQEditor(type));
+  const saveMsg = document.createElement("span");
+  saveMsg.id = "q-save-msg";
+  saveMsg.style.cssText = "font-size:.78rem;color:var(--success);";
+  saveBar.appendChild(resetBtn);
+  saveBar.appendChild(saveMsg);
+  saveBar.appendChild(saveBtn);
+  container.appendChild(saveBar);
+
+  // Voice questions section
+  const voiceSec = document.createElement("div");
+  voiceSec.className = "q-edit-section";
+  voiceSec.innerHTML = `<h4>🎙 Voice Response Questions <span style="font-size:.72rem;color:var(--muted);font-weight:400;">(${data.voice.length} questions)</span></h4>`;
+  data.voice.forEach((vq,vi)=>{
+    const item = document.createElement("div");
+    item.className = "voice-edit-item";
+    item.dataset.vi = vi;
+    item.innerHTML = `
+      <div class="q-edit-lbl">Voice ${vi+1} — Question</div>
+      <textarea class="vq-question" data-vi="${vi}" rows="3">${escHtml(vq.question)}</textarea>
+      <div class="q-edit-lbl" style="margin-top:.5rem;">Context / Instructions</div>
+      <textarea class="vq-context" data-vi="${vi}" rows="2">${escHtml(vq.context)}</textarea>`;
+    voiceSec.appendChild(item);
+  });
+  container.appendChild(voiceSec);
+
+  // Written sections
+  data.sections.forEach((sec, si)=>{
+    const secEl = document.createElement("div");
+    secEl.className = "q-edit-section";
+    secEl.dataset.si = si;
+
+    const hdr = document.createElement("h4");
+    hdr.innerHTML = `${sec.title} <span style="font-size:.72rem;color:var(--muted);font-weight:400;">(${sec.questions.length} questions)</span>`;
+    secEl.appendChild(hdr);
+
+    sec.questions.forEach((q,qi)=>{
+      secEl.appendChild(buildQEditItem(q, si, qi, sec.id));
+    });
+
+    // Add question button
+    const addBtn = document.createElement("button");
+    addBtn.className = "btn-q-add";
+    addBtn.textContent = "+ Add Question";
+    addBtn.dataset.si = si;
+    addBtn.addEventListener("click", ()=>addQuestion(type, si));
+    secEl.appendChild(addBtn);
+    container.appendChild(secEl);
+  });
+
+  // Bottom save bar
+  const saveBar2 = saveBar.cloneNode(true);
+  saveBar2.querySelector(".btn-q-reset").addEventListener("click",()=>resetQSet(type));
+  saveBar2.querySelector(".btn-q-save").addEventListener("click",()=>saveQEditor(type));
+  container.appendChild(saveBar2);
+}
+
+function buildQEditItem(q, si, qi, secId){
+  const item = document.createElement("div");
+  item.className = "q-edit-item";
+  item.dataset.si = si;
+  item.dataset.qi = qi;
+
+  const hasPassage = q.passage !== undefined;
+
+  let html = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.5rem;">
+    <span style="font-size:.72rem;font-weight:600;color:var(--gold);text-transform:uppercase;letter-spacing:.06em;">Question ${qi+1}</span>
+  </div>`;
+
+  if(hasPassage){
+    html += `<span class="q-edit-lbl">Passage / Context</span>
+    <textarea class="q-passage-ta" data-si="${si}" data-qi="${qi}" rows="3">${escHtml(q.passage||"")}</textarea>
+    <span class="q-edit-lbl" style="margin-top:.5rem;">Question</span>`;
+  } else {
+    html += `<span class="q-edit-lbl">Question</span>`;
+  }
+  html += `<textarea class="q-text-ta" data-si="${si}" data-qi="${qi}" rows="2">${escHtml(q.text)}</textarea>
+  <span class="q-edit-lbl" style="margin-top:.5rem;">Options — select the correct answer (●)</span>
+  <div class="q-opts-grid">`;
+
+  q.options.forEach((opt,oi)=>{
+    html += `<div class="q-opt-wrap">
+      <input type="radio" name="ans-${si}-${qi}" data-si="${si}" data-qi="${qi}" data-oi="${oi}" value="${oi}" ${q.answer===oi?"checked":""}>
+      <span>${String.fromCharCode(65+oi)}.</span>
+      <input type="text" class="q-opt-ta" data-si="${si}" data-qi="${qi}" data-oi="${oi}" value="${escHtml(opt)}" placeholder="Option ${String.fromCharCode(65+oi)}" style="flex:1;">
+    </div>`;
+  });
+  html += `</div>
+  <div class="q-edit-actions">
+    <button class="btn-q-del" data-si="${si}" data-qi="${qi}">🗑 Remove Question</button>
+  </div>`;
+
+  item.innerHTML = html;
+
+  // Wire delete button
+  item.querySelector(".btn-q-del").addEventListener("click", function(){
+    if(confirm("Remove this question?")) removeQuestion(type_ctx, si, qi);
+  });
+
+  return item;
+}
+
+// type context — captured via closure when editor is built
+let type_ctx = "pm";
+
+function addQuestion(type, si){
+  type_ctx = type;
+  const sets = loadQSets() || {};
+  const data = JSON.parse(JSON.stringify(getExamData(type)));
+  const sec = data.sections[si];
+  const newId = sec.id+"_q"+(Date.now());
+  const hasPassage = sec.questions.length > 0 && sec.questions[0].passage !== undefined;
+  sec.questions.push({
+    id: newId,
+    ...(hasPassage ? {passage:""} : {}),
+    text: "",
+    options: ["","","",""],
+    answer: 0
+  });
+  sets[type] = data;
+  saveQSets(sets);
+  renderQEditor(type);
+}
+
+function removeQuestion(type, si, qi){
+  const sets = loadQSets() || {};
+  const data = JSON.parse(JSON.stringify(getExamData(type)));
+  if(data.sections[si].questions.length <= 1){
+    alert("Each section must have at least one question.");return;
+  }
+  data.sections[si].questions.splice(qi,1);
+  sets[type] = data;
+  saveQSets(sets);
+  renderQEditor(type);
+}
+
+function saveQEditor(type){
+  type_ctx = type;
+  const container = document.getElementById("q-editor-container");
+  const data = JSON.parse(JSON.stringify(getExamData(type)));
+
+  // Save voice questions
+  container.querySelectorAll(".vq-question").forEach(ta=>{
+    const vi = parseInt(ta.dataset.vi);
+    if(data.voice[vi]) data.voice[vi].question = ta.value.trim();
+  });
+  container.querySelectorAll(".vq-context").forEach(ta=>{
+    const vi = parseInt(ta.dataset.vi);
+    if(data.voice[vi]) data.voice[vi].context = ta.value.trim();
+  });
+
+  // Save written questions
+  container.querySelectorAll(".q-text-ta").forEach(ta=>{
+    const si=parseInt(ta.dataset.si),qi=parseInt(ta.dataset.qi);
+    if(data.sections[si]?.questions[qi]) data.sections[si].questions[qi].text=ta.value.trim();
+  });
+  container.querySelectorAll(".q-passage-ta").forEach(ta=>{
+    const si=parseInt(ta.dataset.si),qi=parseInt(ta.dataset.qi);
+    if(data.sections[si]?.questions[qi]) data.sections[si].questions[qi].passage=ta.value.trim();
+  });
+  container.querySelectorAll(".q-opt-ta").forEach(inp=>{
+    const si=parseInt(inp.dataset.si),qi=parseInt(inp.dataset.qi),oi=parseInt(inp.dataset.oi);
+    if(data.sections[si]?.questions[qi]) data.sections[si].questions[qi].options[oi]=inp.value.trim();
+  });
+  container.querySelectorAll("input[type=radio]:checked").forEach(r=>{
+    const si=parseInt(r.dataset.si),qi=parseInt(r.dataset.qi),oi=parseInt(r.dataset.oi);
+    if(data.sections[si]?.questions[qi]) data.sections[si].questions[qi].answer=oi;
+  });
+
+  const sets = loadQSets() || {};
+  sets[type] = data;
+  saveQSets(sets);
+
+  const msg = document.getElementById("q-save-msg");
+  if(msg){msg.textContent="✓ Saved!";setTimeout(()=>{msg.textContent="";},2500);}
+}
+
+function resetQSet(type){
+  if(!confirm("Reset all "+( type==="dev"?"Developer":"Project Manager")+" questions to default? This cannot be undone.")) return;
+  const sets = loadQSets() || {};
+  delete sets[type];
+  saveQSets(sets);
+  renderQEditor(type);
+}
+
+function escHtml(str){
+  return String(str||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+// ═══════════════════════════════════════════════════
+//  CREDENTIALS PANEL
+// ═══════════════════════════════════════════════════
+function renderCredPanel(){
+  const creds=loadCreds();
+  const list=document.getElementById("sub-admin-list");
+  if(!creds.subs.length){list.innerHTML=`<p style="font-size:.82rem;color:var(--muted);padding:.5rem 0;">No sub-admin accounts yet.</p>`;return;}
+  list.innerHTML=creds.subs.map((s,i)=>`
+    <div class="cred-row">
+      <div class="cred-name">👤 ${s.user}</div>
+      <div class="cred-role">Sub-Admin</div>
+      <button class="icon-btn del-btn" onclick="deleteSubAdmin(${i})">Remove</button>
+    </div>`).join("");
+}
+
+function changeMasterCreds(){
+  const u=document.getElementById("new-master-user").value.trim();
+  const p=document.getElementById("new-master-pass").value;
+  const msg=document.getElementById("master-cred-msg");
+  if(!u||!p){msg.textContent="Both username and password are required.";msg.style.color="var(--danger)";return;}
+  const creds=loadCreds();
+  creds.master={user:u,pass:p};
+  saveCreds(creds);
+  currentAdmin.user=u;
+  document.getElementById("admin-welcome").textContent="Logged in as: "+u;
+  msg.textContent="✓ Master credentials updated successfully.";msg.style.color="var(--success)";
+  document.getElementById("new-master-user").value="";
+  document.getElementById("new-master-pass").value="";
+}
+
+function addSubAdmin(){
+  const u=document.getElementById("new-sub-user").value.trim();
+  const p=document.getElementById("new-sub-pass").value;
+  const msg=document.getElementById("sub-cred-msg");
+  if(!u||!p){msg.textContent="Both username and password are required.";msg.style.color="var(--danger)";return;}
+  const creds=loadCreds();
+  if(creds.subs.find(s=>s.user===u)){msg.textContent="Username already exists.";msg.style.color="var(--danger)";return;}
+  if(u===creds.master.user){msg.textContent="Cannot use the same username as master admin.";msg.style.color="var(--danger)";return;}
+  creds.subs.push({user:u,pass:p});
+  saveCreds(creds);
+  msg.textContent="✓ Sub-admin '"+u+"' added.";msg.style.color="var(--success)";
+  document.getElementById("new-sub-user").value="";
+  document.getElementById("new-sub-pass").value="";
+  renderCredPanel();
+}
+
+function deleteSubAdmin(idx){
+  const creds=loadCreds();
+  creds.subs.splice(idx,1);
+  saveCreds(creds);
+  renderCredPanel();
+}
+
+// ═══════════════════════════════════════════════════
+//  AUDIO PLAYBACK
+// ═══════════════════════════════════════════════════
+function playAudio(key,title){
+  const vx=loadVoices();const b64=vx[key];
+  if(!b64){alert("Audio not found.");return;}
+  document.getElementById("aud-title").textContent=title;
+  document.getElementById("aud-player").src=b64;
+  document.getElementById("audio-modal").classList.remove("hidden");
+}
+function closeAudioModal(){
+  document.getElementById("audio-modal").classList.add("hidden");
+  document.getElementById("aud-player").pause();
+  document.getElementById("aud-player").src="";
+}
+
+// ═══════════════════════════════════════════════════
+//  EXPORT CSV
+// ═══════════════════════════════════════════════════
+function exportCSV(){
+  allRows=loadDB();
+  if(!allRows.length){alert("No data to export.");return;}
+  const h=["Name","Exam No","Written (%)","Voice Score (%)","Final Score (%)","Level","Grammar","Reading","Vocab","Error Det.","Correct","Total Qs","Time Used","Tab Exits","Away Secs","Risk","V1 Clarity","V1 Content","V1 Grader","V2 Clarity","V2 Content","V2 Grader","Submitted"];
+  const rows=allRows.map(r=>{
+    const{voiceScore,final}=calcFinal(r.writtenPct,r.v1und,r.v1cnt,r.v2und,r.v2cnt);
+    return[`"${r.name}"`,`"${r.examNo}"`,r.writtenPct,voiceScore!==null?voiceScore.toFixed(1):"",final||"",`"${r.level}"`,r.grammar,r.reading,r.vocabulary,r.error,r.correct,r.total,`"${r.timeUsed}"`,r.tabSw||0,r.awaySecs||0,`"${r.risk}"`,r.v1und||"",r.v1cnt||"",`"${r.v1grader||""}"`,r.v2und||"",r.v2cnt||"",`"${r.v2grader||""}"`,`"${r.date}"`];
+  });
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([[h.join(","),...rows.map(r=>r.join(","))].join("\n")],{type:"text/csv"}));
+  a.download="MA_LPT_"+new Date().toISOString().split("T")[0]+".csv";a.click();
+}
+
+// ═══════════════════════════════════════════════════
+//  LANDING TAB TOGGLE
+// ═══════════════════════════════════════════════════
+function landingTab(tab){
+  document.getElementById("landing-exam-panel").classList.toggle("hidden", tab!=="exam");
+  document.getElementById("landing-results-panel").classList.toggle("hidden", tab!=="results");
+  document.getElementById("ltog-exam").classList.toggle("active", tab==="exam");
+  document.getElementById("ltog-results").classList.toggle("active", tab==="results");
+}
+
+// ═══════════════════════════════════════════════════
+//  LOOKUP RESULTS BY EXAM NUMBER
+// ═══════════════════════════════════════════════════
+function lookupResults(){
+  const examNo=document.getElementById("lookup-exam").value.trim();
+  const errEl=document.getElementById("lookup-err");
+  if(!examNo){errEl.textContent="Please enter your exam number.";errEl.classList.remove("hidden");return;}
+  const db=loadDB();
+  const row=db.find(r=>r.examNo.toLowerCase()===examNo.toLowerCase());
+  if(!row){
+    // Check if code exists but exam not yet submitted
+    const codes=loadCodes();
+    const codeEntry=codes.find(c=>c.code.toLowerCase()===examNo.toLowerCase());
+    if(codeEntry&&codeEntry.used){
+      errEl.textContent="Your exam was recorded but results are not yet available. Please try again later.";
+    } else {
+      errEl.textContent="No results found for that exam number. Please check your code and try again.";
+    }
+    errEl.classList.remove("hidden");return;
+  }
+  errEl.classList.add("hidden");
+  populateResultsPage(row);
+  showPage("page-results");
+}
+
+function populateResultsPage(row){
+  const{voiceScore,final}=calcFinal(row.writtenPct,row.v1und,row.v1cnt,row.v2und,row.v2cnt);
+  const displayScore=final!==null?final:row.writtenPct;
+  const away=row.awaySecs||0;
+  const awayStr=away>=60?Math.floor(away/60)+"m "+(away%60)+"s":away+"s";
+  document.getElementById("res-examno-display").textContent=row.examNo;
+  document.getElementById("res-name").textContent=row.name+"  ·  Exam: "+row.examNo;
+  document.getElementById("res-score").textContent=displayScore;
+  document.getElementById("res-level").textContent=row.level||getLevel(displayScore);
+  document.getElementById("r-gr").textContent=row.grammar+"%";
+  document.getElementById("r-rd").textContent=row.reading+"%";
+  document.getElementById("r-vc").textContent=row.vocabulary+"%";
+  document.getElementById("r-er").textContent=row.error+"%";
+  document.getElementById("r-ws").textContent=Math.round(row.writtenPct*.8)+" pts";
+  document.getElementById("r-vs").textContent=voiceScore!==null?voiceScore.toFixed(1)+" pts (graded)":"Pending voice grading";
+  document.getElementById("r-fs").textContent=final!==null?final+"% (final)":"Pending voice grading";
+  document.getElementById("r-fs").style.fontWeight="700";
+  document.getElementById("r-tm").textContent=row.timeUsed||"—";
+  document.getElementById("r-v1").textContent=row.v1und!==null?"✓ Graded (clarity:"+row.v1und+"/10, content:"+row.v1cnt+"/10)":row.v1Done?"Recorded — pending grading":"Not completed";
+  document.getElementById("r-v2").textContent=row.v2und!==null?"✓ Graded (clarity:"+row.v2und+"/10, content:"+row.v2cnt+"/10)":row.v2Done?"Recorded — pending grading":"Not completed";
+  document.getElementById("r-date").textContent=row.date||"—";
+  document.getElementById("r-sw").textContent=row.tabSw||0;
+  document.getElementById("r-aw").textContent=awayStr;
+  const risk=row.risk||"LOW";
+  document.getElementById("r-rk").textContent=risk;
+  document.getElementById("r-rk").style.color=risk==="HIGH"?"#e74c3c":risk==="MEDIUM"?"#e67e22":"#2A7A5A";
+  document.getElementById("r-sw-p").textContent=row.tabSw||0;
+  document.getElementById("r-aw-p").textContent=awayStr;
+  document.getElementById("r-rk-p").textContent=risk;
+}
+
+// ═══════════════════════════════════════════════════
+//  PDF DOWNLOAD (browser print)
+// ═══════════════════════════════════════════════════
+function downloadPDF(){
+  window.print();
+}
+
+// ═══════════════════════════════════════════════════
+//  LOGO CLICK → HOME / RESUME
+// ═══════════════════════════════════════════════════
+document.getElementById("logo-btn").addEventListener("click", ()=>{
+  if(examActive){
+    // Currently in exam — count as tab exit, show resume modal
+    S.tabSw++;
+    S.awayStart=Date.now();
+    saveInProgress();
+    examActive=false;
+    clearInterval(S.timerInt);
+    showResumeModal();
+  } else if(document.getElementById("page-exam").classList.contains("hidden")===false){
+    // Exam page visible but not active (edge case)
+    showPage("page-landing");
+  } else {
+    // Any other page → go home
+    showPage("page-landing");
+  }
+});
+
+function showResumeModal(){
+  document.getElementById("resume-name").value=S.name||"";
+  document.getElementById("resume-exam").value=S.examNo||"";
+  document.getElementById("resume-err").classList.add("hidden");
+  document.getElementById("modal-resume").classList.remove("hidden");
+  showPage("page-landing"); // show landing behind modal
+}
+
+// Wire resume modal buttons
+document.getElementById("resume-btn").addEventListener("click", resumeExam);
+document.getElementById("resume-cancel-btn").addEventListener("click", ()=>{
+  // Abandon exam — go home
+  document.getElementById("modal-resume").classList.add("hidden");
+  clearInProgress();
+  showPage("page-landing");
+});
+
+function resumeExam(){
+  const name=document.getElementById("resume-name").value.trim();
+  const examNo=document.getElementById("resume-exam").value.trim();
+  const errEl=document.getElementById("resume-err");
+  const saved=loadInProgress();
+
+  if(!name||!examNo){errEl.textContent="Please enter both your name and exam number.";errEl.classList.remove("hidden");return;}
+  if(!saved){errEl.textContent="No in-progress exam found. It may have expired.";errEl.classList.remove("hidden");return;}
+
+  // Verify credentials match saved state
+  if(saved.name.toLowerCase()!==name.toLowerCase()||saved.examNo.toLowerCase()!==examNo.toLowerCase()){
+    errEl.textContent="Name or exam number doesn't match the in-progress exam.";errEl.classList.remove("hidden");return;
+  }
+
+  // Check exam hasn't been submitted yet
+  const submitted=loadDB().find(r=>r.examNo.toLowerCase()===examNo.toLowerCase());
+  if(submitted){
+    document.getElementById("modal-resume").classList.add("hidden");
+    // Show results instead
+    populateResultsPage(submitted);
+    showPage("page-results");
+    return;
+  }
+
+  // Restore state
+  const awayTime=saved.awayStart?Math.round((Date.now()-saved.awayStart)/1000):Math.round((Date.now()-saved.savedAt)/1000);
+  S={
+    name:saved.name,examNo:saved.examNo,examType:saved.examType||"pm",
+    step:saved.step||0,answers:saved.answers||{},
+    startTime:Date.now(),timerInt:null,
+    timeLeft:Math.max(0,(saved.timeLeft||900)-awayTime),
+    tabSw:(saved.tabSw||0)+1,  // +1 for this exit
+    awaySecs:(saved.awaySecs||0)+awayTime,
+    awayStart:null,
+    vBlobs:[null,null],  // blobs can't be stored — lost on navigation
+    vDone:saved.vDone||[false,false],
+    vB64:saved.vB64||["",""],
+    mr:null,chunks:[],isRec:false,recStep:null,recInt:null,recSecs:0
+  };
+
+  document.getElementById("modal-resume").classList.add("hidden");
+  document.getElementById("ex-name").textContent=S.name;
+  document.getElementById("ex-num").textContent="Exam No: "+S.examNo+" · "+(S.examType==="dev"?"💻 Developer":"📋 Project Manager");
+  examActive=true;
+  showPage("page-exam");
+  buildTabs();renderStep(S.step);startTimer();
+}
+
+// On page load — check if there's an in-progress exam and prompt
+window.addEventListener("load",()=>{
+  const saved=loadInProgress();
+  if(!saved)return;
+  // Check it's not already submitted
+  const submitted=loadDB().find(r=>r.examNo.toLowerCase()===saved.examNo.toLowerCase());
+  if(submitted){clearInProgress();return;}
+  // Check it's not expired (over 2 hours old)
+  if(Date.now()-saved.savedAt>7200000){clearInProgress();return;}
+  // Show resume prompt automatically
+  document.getElementById("resume-name").value=saved.name||"";
+  document.getElementById("resume-exam").value=saved.examNo||"";
+  document.getElementById("resume-err").classList.add("hidden");
+  document.getElementById("modal-resume").classList.remove("hidden");
+});
+
+// ═══════════════════════════════════════════════════
+//  PAGE SWITCHING
+// ═══════════════════════════════════════════════════
+function showPage(id){
+  ["page-landing","page-exam","page-results","page-admin"].forEach(p=>document.getElementById(p).classList.toggle("hidden",p!==id));
+}
+
+// Modal close on backdrop
+["login-modal","audio-modal","grade-modal"].forEach(id=>{
+  document.getElementById(id).addEventListener("click",function(e){
+    if(e.target===this){
+      if(id==="login-modal")closeLogin();
+      else if(id==="audio-modal")closeAudioModal();
+      else if(id==="grade-modal")closeGradeModal();
+    }
+  });
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&!document.getElementById("login-modal").classList.contains("hidden"))doLogin();
+  if(e.key==="Enter"&&document.getElementById("page-landing")&&!document.getElementById("page-landing").classList.contains("hidden")&&!document.getElementById("landing-results-panel").classList.contains("hidden"))lookupResults();
+  if(e.key==="Enter"&&document.activeElement?.id==="new-code-val")createCode();
+  if(e.key==="Enter"&&document.activeElement?.id==="new-code-label")createCode();
+});
+
+// Back to home button on results page (for lookup viewers)
+document.getElementById("page-results").addEventListener("click",function(e){
+  if(e.target.id==="btn-back-home")showPage("page-landing");
+});
+</script>
+</body>
+</html>
